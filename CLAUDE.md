@@ -76,3 +76,6 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
   (de `nextlevelbuilder/ui-ux-pro-max-skill`): guía de UI/UX con buscador local de estilos, paletas, fuentes y
   reglas (`python3 scripts/search.py "<consulta>" --domain <dominio>` desde la carpeta de la skill).
   Úsalas para consultar, no para cambiar la paleta azul y coral ni las fuentes sin permiso.
+- Revisión con ui-ux-pro-max (dic 2026): se quitó el desplazamiento horizontal en PC (`html{overflow-x:clip}`),
+  zonas de toque de 44 px en pantallas táctiles, y aparición suave al hacer scroll (`.rv`/`.vis`, 380 ms, 14 px,
+  clase `js` en `<html>`; sin JS o con "reducir movimiento" todo se ve sin animar).

@@ -40,7 +40,7 @@
 --disp:Anton,"Bebas Neue",Impact,"Arial Narrow",sans-serif;--ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 --ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.77,0,0.175,1);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:132px}
+html{scroll-behavior:smooth;scroll-padding-top:132px;overflow-x:clip}
 body{margin:0;background:var(--abyss);color:var(--white);font:400 18px/1.4 var(--ui);letter-spacing:.02px;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
@@ -155,7 +155,7 @@ dialog img{max-height:80svh;width:auto;margin:0 auto;border-radius:12px}
 @keyframes bob2{from{transform:rotateY(-8deg) rotateX(4deg)}to{transform:rotateY(8deg) rotateX(-4deg) translateY(-10px)}}
 footer{background:var(--black);padding:28px 0;margin-top:64px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--blush)}
-footer .logo{font-size:24px}
+footer .logo{font-size:24px;padding:10px 0}
 @media(max-width:900px){.links{display:none}.visit{grid-template-columns:minmax(0,1fr)}.store{width:min(100%,360px);order:-1}}
 @media(max-width:700px){
 .hero{padding:40px 0 56px;min-height:auto;display:block}
@@ -164,8 +164,14 @@ footer .logo{font-size:24px}
 .eye{font-size:14px}
 }
 @media(max-width:420px){.card{grid-template-columns:minmax(0,1fr)}.prices{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 16px}.nav .fill{padding:10px 12px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bub,.fish,.fish svg,.ph,.store img{animation:none}.in,dialog[open]{animation-name:fade}.scene,.prod{transition:none}.btn:active{transform:none}}
+@media(pointer:coarse){.prod .btn,.tab,.logo{min-height:44px}}
+/* Aparición suave al llegar con el scroll (solo con JS; sin JS todo se ve) */
+.js .rv{opacity:0;translate:0 14px;transition:opacity 380ms var(--ease-out) var(--rd,0ms),translate 380ms var(--ease-out) var(--rd,0ms)}
+.js .prod.rv{transition:opacity 380ms var(--ease-out) var(--rd,0ms),translate 380ms var(--ease-out) var(--rd,0ms),transform 300ms var(--ease-out)}
+.js .rv.vis{opacity:1;translate:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bub,.fish,.fish svg,.ph,.store img{animation:none}.in,dialog[open]{animation-name:fade}.scene,.prod{transition:none}.btn:active{transform:none}.js .rv{opacity:1;translate:none;transition:none}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -407,6 +413,13 @@ $("lp").onclick=()=>show(li-1);$("ln").onclick=()=>show(li+1);$("lc").onclick=()
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
 lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(li-1);if(e.key==="ArrowRight")show(li+1)});
 }
+
+/* Aparición suave de secciones y tarjetas */
+{const rv=[...document.querySelectorAll(".sec>.wrap.open,.cat,.feat,.store,.flow,#rail")],kids=[...document.querySelectorAll("#rail .prod")];
+kids.forEach((c,i)=>{c.classList.add("rv");c.style.setProperty("--rd",Math.min(i,4)*60+"ms")});
+rv.forEach(e=>{if(e.id!=="rail")e.classList.add("rv")});
+const show=e=>{e.classList.add("vis");if(e.id==="rail")kids.forEach(c=>c.classList.add("vis"))};
+if("IntersectionObserver" in window){const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){show(e.target);ob.unobserve(e.target)}},{rootMargin:"0px 0px -8% 0px"});rv.forEach(e=>ob.observe(e))}else rv.forEach(show)}
 </script>
 </body>
 </html>
