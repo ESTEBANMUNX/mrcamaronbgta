@@ -22,10 +22,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Mr. Camarón","servesCuisine":["Comida de mar","Ceviche","Mariscos"],"priceRange":"$$","telephone":"+57 311 262 3883","address":{"@type":"PostalAddress","streetAddress":"Cra 82 # 23 B - 07","addressLocality":"Bogotá","addressRegion":"Bogotá D.C.","addressCountry":"CO"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"21:00"}],"sameAs":["https://www.instagram.com/mrcamaron_bogota/"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/h-shrimp.webp" as="image" fetchpriority="high">
 <style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
 /* VOICE cartel de marisquería con actitud: gritos gigantes, interfaz disciplinada (DESIGN_4)
    IDEA el sistema de Impossible pasado al mar: el vino se vuelve abismo azul marino y el rojo se vuelve coral camarón, los colores de la marca
    PICTURE fotos reales recortadas en formas orgánicas flotando en 3D alrededor del título, sobre un mar con burbujas y peces
@@ -38,7 +40,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:132px}
 body{margin:0;background:var(--abyss);color:var(--white);font:400 18px/1.4 var(--ui);letter-spacing:.02px;overflow-x:clip}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--blush);outline-offset:3px}
 .wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
@@ -170,17 +172,17 @@ footer .logo{font-size:24px}
 </div>
 
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#inicio"><img src="img/logo-round.webp" alt="">MR. CAMARÓN</a>
+  <a class="logo" href="#inicio"><img src="img/logo-round.webp" alt="" width="320" height="320">MR. CAMARÓN</a>
   <nav class="links" aria-label="Principal"><a href="#favoritos">Favoritos</a><a href="#carta">Carta</a><a href="#galeria">Galería</a><a href="#visitanos">Visítanos</a></nav>
   <a class="btn fill" href="https://wa.me/573112623883" target="_blank" rel="noopener" style="margin-left:auto">WhatsApp <span aria-hidden="true">›</span></a>
 </div></header>
 
 <section class="hero" id="inicio">
   <div class="scene" id="scene" aria-hidden="true">
-    <div class="ph" style="--s:clamp(140px,19vw,270px);left:4%;top:10%;--z:60px;--t:7s;--d:-1s;--blob:62% 38% 55% 45% / 48% 58% 42% 52%"><img src="img/h-shrimp.webp" alt=""></div>
-    <div class="ph" style="--s:clamp(120px,16vw,230px);right:5%;top:6%;--z:20px;--t:8s;--d:-3s;--blob:45% 55% 40% 60% / 60% 42% 58% 40%"><img src="img/h-cocktail.webp" alt=""></div>
-    <div class="ph" style="--s:clamp(130px,17vw,250px);left:8%;bottom:6%;--z:0px;--t:9s;--d:-5s;--blob:52% 48% 63% 37% / 41% 55% 45% 59%"><img src="img/h-ceviche.webp" alt=""></div>
-    <div class="ph" style="--s:clamp(140px,18vw,260px);right:7%;bottom:8%;--z:80px;--t:7.5s;--d:-2s;--blob:38% 62% 46% 54% / 55% 45% 55% 45%"><img src="img/h-cazuela.webp" alt=""></div>
+    <div class="ph" style="--s:clamp(140px,19vw,270px);left:4%;top:10%;--z:60px;--t:7s;--d:-1s;--blob:62% 38% 55% 45% / 48% 58% 42% 52%"><img src="img/h-shrimp.webp" alt="" width="700" height="661" fetchpriority="high"></div>
+    <div class="ph" style="--s:clamp(120px,16vw,230px);right:5%;top:6%;--z:20px;--t:8s;--d:-3s;--blob:45% 55% 40% 60% / 60% 42% 58% 40%"><img src="img/h-cocktail.webp" alt="" width="640" height="630" fetchpriority="high"></div>
+    <div class="ph" style="--s:clamp(130px,17vw,250px);left:8%;bottom:6%;--z:0px;--t:9s;--d:-5s;--blob:52% 48% 63% 37% / 41% 55% 45% 59%"><img src="img/h-ceviche.webp" alt="" width="565" height="540" fetchpriority="high"></div>
+    <div class="ph" style="--s:clamp(140px,18vw,260px);right:7%;bottom:8%;--z:80px;--t:7.5s;--d:-2s;--blob:38% 62% 46% 54% / 55% 45% 55% 45%"><img src="img/h-cazuela.webp" alt="" width="640" height="612" fetchpriority="high"></div>
   </div>
   <div class="copy wrap">
     <p class="eye in">◂ Comida de mar en Modelia ▸</p>
@@ -226,7 +228,7 @@ footer .logo{font-size:24px}
         <a class="btn ghost" href="https://www.instagram.com/mrcamaron_bogota/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
-    <div class="store"><img src="img/g/02.webp" alt="Fachada de Mr. Camarón con su letrero, mesas en la terraza y el mural de mar adentro"></div>
+    <div class="store"><img src="img/g/02.webp" width="880" height="1100" loading="lazy" decoding="async" alt="Fachada de Mr. Camarón con su letrero, mesas en la terraza y el mural de mar adentro"></div>
   </div>
 </section>
 
@@ -319,7 +321,7 @@ const scene=$("scene");
 if(fine&&!calm){addEventListener("pointermove",e=>{if(scrollY>innerHeight)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;scene.style.transform=`rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg)`},{passive:true})}
 /* Favoritos */
 const wa=n=>"https://wa.me/573112623883?text="+encodeURIComponent("Hola Mr. Camarón, quiero pedir: "+n);
-$("rail").innerHTML=favs.map(f=>`<article class="prod"><img src="img/${f[1]}.webp" alt="${esc(f[0])}" loading="lazy"><div class="b"><h3>${esc(f[0])}</h3><span class="p">${esc(f[2])}</span><div class="row"><a class="btn fill" href="#${f[3]}">Ver en la carta <span aria-hidden="true">›</span></a><a class="btn ghost" href="${wa(f[0])}" target="_blank" rel="noopener">Pedir</a></div></div></article>`).join("");
+$("rail").innerHTML=favs.map(f=>`<article class="prod"><img src="img/${f[1]}.webp" alt="${esc(f[0])}" loading="lazy" decoding="async" width="640" height="800"><div class="b"><h3>${esc(f[0])}</h3><span class="p">${esc(f[2])}</span><div class="row"><a class="btn fill" href="#${f[3]}">Ver en la carta <span aria-hidden="true">›</span></a><a class="btn ghost" href="${wa(f[0])}" target="_blank" rel="noopener">Pedir</a></div></div></article>`).join("");
 const rail=$("rail");const step=el=>el.firstElementChild?el.firstElementChild.getBoundingClientRect().width+16:300;
 $("rp").onclick=()=>rail.scrollBy({left:-step(rail),behavior:calm?"auto":"smooth"});
 $("rn").onclick=()=>rail.scrollBy({left:step(rail),behavior:calm?"auto":"smooth"});
@@ -382,7 +384,7 @@ const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){t
 all.forEach(c=>io.observe($(c.id)));
 /* Galería 3D (coverflow) */
 const flow=$("flow");
-flow.innerHTML=gal.map((g,i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(g[0])}"><figure><img src="img/g/${String(g[1]).padStart(2,"0")}.webp" alt="${esc(g[0])}" loading="lazy"></figure></button>`).join("");
+flow.innerHTML=gal.map((g,i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(g[0])}"><figure><img src="img/g/${String(g[1]).padStart(2,"0")}.webp" alt="${esc(g[0])}" loading="lazy" decoding="async" width="880" height="1100"></figure></button>`).join("");
 const figs=[...flow.querySelectorAll("figure")];let tick=0;
 const paint=()=>{tick=0;const fb=flow.getBoundingClientRect(),mid=fb.left+fb.width/2;for(const f of figs){const b=f.parentElement.getBoundingClientRect();const d=Math.max(-3,Math.min(3,(b.left+b.width/2-mid)/b.width));const a=Math.abs(d);f.style.transform=calm?`scale(${(1-Math.min(a,1)*.12).toFixed(3)})`:`rotateY(${(-d*38).toFixed(1)}deg) translateZ(${(-a*120).toFixed(0)}px) scale(${(1-Math.min(a,1)*.06).toFixed(3)})`;f.style.opacity=(1-Math.min(a,2)*.22).toFixed(2);f.parentElement.style.zIndex=String(100-Math.round(a*10))}};
 flow.addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(paint)},{passive:true});
