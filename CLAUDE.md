@@ -72,3 +72,7 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
 - Se revisó con la guía `devkodeio/frontend-system-design` (checklist de arquitectura, no es un sistema visual).
   Ya cumple: rendimiento, seguridad, encabezados, alt, idioma, JSON-LD, OG. Se agregó `<main>`, enlace
   "Saltar al contenido" (solo visible con teclado), canonical, og:image absoluto y `sitemap.xml`.
+- `.claude/skills/ui-ux-pro-max` + `banner-design`, `brand`, `design`, `design-system`, `slides`, `ui-styling`
+  (de `nextlevelbuilder/ui-ux-pro-max-skill`): guía de UI/UX con buscador local de estilos, paletas, fuentes y
+  reglas (`python3 scripts/search.py "<consulta>" --domain <dominio>` desde la carpeta de la skill).
+  Úsalas para consultar, no para cambiar la paleta azul y coral ni las fuentes sin permiso.
