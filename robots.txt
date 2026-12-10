@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://mrcamaronbgta.vercel.app/sitemap.xml

@@ -11,13 +11,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<!-- Al tener el dominio final, cambia /img/og.jpg por la URL completa (https://tudominio.com/img/og.jpg) y agrega <link rel="canonical"> -->
+<!-- Al conectar un dominio propio, cambia mrcamaronbgta.vercel.app por ese dominio aquí, en sitemap.xml y en robots.txt -->
 <meta property="og:type" content="restaurant">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Mr. Camarón">
 <meta property="og:title" content="Mr. Camarón · Comida de mar en Bogotá">
 <meta property="og:description" content="Ceviches, ostras, langostinos y cócteles en Modelia, Bogotá. Lunes a domingo, 10:00 a. m. – 9:00 p. m.">
-<meta property="og:image" content="/img/og.jpg">
+<meta property="og:image" content="https://mrcamaronbgta.vercel.app/img/og.jpg">
+<meta property="og:url" content="https://mrcamaronbgta.vercel.app/">
+<link rel="canonical" href="https://mrcamaronbgta.vercel.app/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,6 +45,7 @@ body{margin:0;background:var(--abyss);color:var(--white);font:400 18px/1.4 var(-
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+.skip{position:fixed;left:16px;top:-80px;z-index:40;background:var(--coral);color:var(--abyss);font-weight:700;padding:10px 18px;border-radius:15px;border:1px solid var(--black);text-decoration:none}.skip:focus{top:12px}
 .wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 /* Mar de fondo */
 .sea{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 70% at 50% -10%,#14498a 0%,#0a2a55 38%,#061a36 75%)}
@@ -165,6 +168,7 @@ footer .logo{font-size:24px}
 </style>
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="sea" id="sea" aria-hidden="true">
   <svg width="0" height="0" style="position:absolute"><defs>
     <symbol id="fish" viewBox="0 0 120 60"><path d="M8 30 C30 4 78 2 98 30 C78 58 30 56 8 30Z" fill="currentColor"/><path d="M96 30 L120 10 L114 30 L120 50Z" fill="currentColor"/><path d="M48 12 C56 2 70 4 74 12Z" fill="currentColor" opacity=".8"/><circle cx="28" cy="26" r="4" fill="#061a36"/><path d="M50 18 C58 30 58 30 50 44" stroke="#061a36" stroke-opacity=".35" stroke-width="3" fill="none"/></symbol>
@@ -177,6 +181,7 @@ footer .logo{font-size:24px}
   <a class="btn fill" href="https://wa.me/573112623883" target="_blank" rel="noopener" style="margin-left:auto">WhatsApp <span aria-hidden="true">›</span></a>
 </div></header>
 
+<main id="contenido">
 <section class="hero" id="inicio">
   <div class="scene" id="scene" aria-hidden="true">
     <div class="ph" style="--s:clamp(140px,19vw,270px);left:4%;top:10%;--z:60px;--t:7s;--d:-1s;--blob:62% 38% 55% 45% / 48% 58% 42% 52%"><img src="img/h-shrimp.webp" alt="" width="700" height="661" fetchpriority="high"></div>
@@ -232,6 +237,7 @@ footer .logo{font-size:24px}
   </div>
 </section>
 
+</main>
 <footer><div class="wrap"><a class="logo" href="#inicio">MR. CAMARÓN</a><span>Cra 82 # 23 B – 07, Modelia, Bogotá · Lunes a domingo, 10:00 a. m. – 9:00 p. m. · WhatsApp 311 262 3883</span></div></footer>
 
 <dialog id="lb" aria-label="Foto ampliada"><img id="lbi" src="img/g/00.webp" alt="Mesa con ceviche, cazuela y jugos" loading="lazy" decoding="async" width="880" height="1100"><div class="lbbar"><button class="btn ghost rnd" id="lp" aria-label="Anterior">‹</button><button class="btn fill" id="lc">Cerrar</button><button class="btn ghost rnd" id="ln" aria-label="Siguiente">›</button></div></dialog>

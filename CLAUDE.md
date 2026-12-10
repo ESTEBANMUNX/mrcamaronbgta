@@ -12,8 +12,8 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
 - Repo que publica Vercel: **`ESTEBANMUNX/mrcamaronbgta`** (rama `main`). Cada push a `main` se publica solo en
   **https://mrcamaronbgta.vercel.app/** (tarda ~1 min).
 - `ESTEBANMUNX/MRcamaron` es una copia antigua (no la usa Vercel). Si existe en la sesión, mantenerla igual.
-- Aún no hay dominio propio. Cuando lo haya: conectarlo en Vercel → Settings → Domains, y volver absolutos
-  `og:image` y agregar `<link rel="canonical">` en `index.html`.
+- Aún no hay dominio propio. Cuando lo haya: conectarlo en Vercel → Settings → Domains y cambiar
+  `mrcamaronbgta.vercel.app` por el dominio en `index.html` (canonical, og:url, og:image), `sitemap.xml` y `robots.txt`.
 
 ## Tecnología
 - Sitio estático: un solo `index.html` con CSS y JS dentro. Sin build, sin npm, sin dependencias.
@@ -67,3 +67,8 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
   (de `JuliusBrussee/caveman`, solo las skills, sin el hook que lo activa solo). Respuestas ultra cortas para
   ahorrar tokens. **Usarlas solo si el usuario escribe `/caveman` (o pide modo cavernícola)**; por defecto
   responder normal, en español claro. Se apaga con "stop caveman" o "normal mode".
+
+## Auditoría de arquitectura
+- Se revisó con la guía `devkodeio/frontend-system-design` (checklist de arquitectura, no es un sistema visual).
+  Ya cumple: rendimiento, seguridad, encabezados, alt, idioma, JSON-LD, OG. Se agregó `<main>`, enlace
+  "Saltar al contenido" (solo visible con teclado), canonical, og:image absoluto y `sitemap.xml`.
