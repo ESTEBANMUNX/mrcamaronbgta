@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr. Camarón Bogotá</title>
+<meta name="claude:search" content="Sitio web de Mr. Camarón, restaurante de comida de mar en el barrio Modelia de Bogotá. Muestra la carta completa con precios, platos favoritos con fotos, una galería 3D de fotos del restaurante; en el celular las fotos se inclinan al mover el teléfono o pasar el dedo, horario, dirección y WhatsApp. Diseño oscuro de cartel con letras condensadas gigantes en coral sobre un fondo de mar azul marino con burbujas y peces que nadan.">
+<meta name="description" content="Mr. Camarón: ceviches, ostras, langostinos, cazuela de mariscos y cócteles en el barrio Modelia, Bogotá. Cra 82 # 23 B – 07. Lunes a domingo, 10:00 a. m. – 9:00 p. m.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<!-- Al tener el dominio final, cambia /img/og.jpg por la URL completa (https://tudominio.com/img/og.jpg) y agrega <link rel="canonical"> -->
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Mr. Camarón">
+<meta property="og:title" content="Mr. Camarón · Comida de mar en Bogotá">
+<meta property="og:description" content="Ceviches, ostras, langostinos y cócteles en Modelia, Bogotá. Lunes a domingo, 10:00 a. m. – 9:00 p. m.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Mr. Camarón","servesCuisine":["Comida de mar","Ceviche","Mariscos"],"priceRange":"$$","telephone":"+57 311 262 3883","address":{"@type":"PostalAddress","streetAddress":"Cra 82 # 23 B - 07","addressLocality":"Bogotá","addressRegion":"Bogotá D.C.","addressCountry":"CO"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"21:00"}],"sameAs":["https://www.instagram.com/mrcamaron_bogota/"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE cartel de marisquería con actitud: gritos gigantes, interfaz disciplinada (DESIGN_4)
+   IDEA el sistema de Impossible pasado al mar: el vino se vuelve abismo azul marino y el rojo se vuelve coral camarón, los colores de la marca
+   PICTURE fotos reales recortadas en formas orgánicas flotando en 3D alrededor del título, sobre un mar con burbujas y peces
+   COLOUR abismo #061a36, escenario #0c2c57, coral #ff5a5f / acción #e0303a, rubor #ffc7c6, negro, blanco
+   TYPE Anton (sustituto de Druk) para el display, Inter para texto e interfaz
+   LAYOUT barra negra fija; título centrado gigante con fotos alrededor; favoritos en carrusel; carta; galería 3D; visita; en móvil todo en una columna */
+:root{--abyss:#061a36;--stage:#0c2c57;--coral:#ff5a5f;--act:#e0303a;--blush:#ffc7c6;--black:#000;--white:#fff;--sky:#5ec8f2;
+--disp:Anton,"Bebas Neue",Impact,"Arial Narrow",sans-serif;--ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-io:cubic-bezier(0.77,0,0.175,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+body{margin:0;background:var(--abyss);color:var(--white);font:400 18px/1.4 var(--ui);letter-spacing:.02px;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+/* Mar de fondo */
+.sea{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 70% at 50% -10%,#14498a 0%,#0a2a55 38%,#061a36 75%)}
+.ray{position:absolute;top:-10%;width:22vw;height:120%;background:linear-gradient(180deg,rgba(150,210,255,.10),rgba(150,210,255,0) 70%);transform:skewX(-14deg);filter:blur(6px)}
+.bub{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid rgba(191,230,255,.45);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),rgba(255,255,255,0) 45%);animation:up linear infinite}
+@keyframes up{to{transform:translate3d(var(--dx),-115vh,0)}}
+.fish{position:absolute;left:0;width:var(--w);animation:swim linear infinite;opacity:.55}
+.fish svg{width:100%;height:auto;display:block;animation:wig 1.6s var(--ease-io) infinite alternate}
+.fish.rev{animation-name:swimr}
+.fish.rev svg{transform:scaleX(-1)}
+@keyframes swim{from{transform:translate3d(-20vw,0,0)}to{transform:translate3d(110vw,-6vh,0)}}
+@keyframes swimr{from{transform:translate3d(110vw,0,0)}to{transform:translate3d(-20vw,5vh,0)}}
+@keyframes wig{to{translate:0 6px}}
+/* Navegación */
+.nav{position:sticky;top:0;z-index:30;background:var(--black)}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:20px/1 var(--disp);letter-spacing:.03em;color:var(--coral)}
+.logo img{width:40px;height:40px;border-radius:50%}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;font:500 14px/1 var(--ui);letter-spacing:.02em;text-transform:uppercase;padding:12px 10px;border-radius:15px;transition:color 150ms ease}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:15px;font:500 14px/1 var(--ui);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease}
+.btn:active{transform:scale(.97);transition-duration:100ms}
+.btn svg{width:16px;height:16px;flex:none}
+.fill{background:var(--act);color:var(--white);border:1px solid var(--act)}
+.ghost{background:transparent;color:var(--white);border:1px solid var(--white)}
+@media(hover:hover) and (pointer:fine){.links a:hover{color:var(--blush)}.fill:hover{background:#c8222c}.ghost:hover{background:rgba(255,255,255,.1)}}
+/* Hero */
+.hero{position:relative;min-height:min(100svh - 64px,900px);display:grid;place-items:center;text-align:center;padding:72px 0 96px;perspective:1100px}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 600ms var(--ease-out)}
+.live{transition:none!important}
+.ph{position:absolute;width:var(--s);aspect-ratio:1;transform:translateZ(var(--z));animation:bob var(--t) var(--ease-io) var(--d) infinite alternate}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:var(--blob)}
+@keyframes bob{from{transform:translateZ(var(--z)) rotateX(6deg) rotateY(-10deg) translateY(0)}to{transform:translateZ(var(--z)) rotateX(-6deg) rotateY(10deg) translateY(-14px)}}
+.hero .copy{position:relative;z-index:2;max-width:100%}
+.eye{font:500 16px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin:0 0 18px}
+.disp{font:400 clamp(64px,13.5vw,190px)/.82 var(--disp);letter-spacing:.03em;text-transform:uppercase;color:var(--coral);margin:0;text-wrap:balance}
+.disp span{display:block;color:var(--blush);font-size:.46em;line-height:1.05;margin-top:.15em}
+.hero p.lead{font-size:18px;max-width:34em;margin:22px auto 0;color:var(--blush)}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.in{animation:rise 700ms var(--ease-out) both}
+.in2{animation-delay:80ms}.in3{animation-delay:160ms}.in4{animation-delay:240ms}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade{from{opacity:0}}
+/* Secciones */
+.sec{padding:64px 0}
+.open{text-align:center;margin-bottom:40px}
+.open .eye{margin-bottom:14px}
+.h2{font:400 clamp(56px,9vw,110px)/.8 var(--disp);letter-spacing:.03em;text-transform:uppercase;color:var(--coral);margin:0}
+.sub{color:var(--blush);margin:16px auto 0;max-width:40em;font-size:18px}
+/* Favoritos */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(4vw,16px) 24px;scrollbar-width:none;perspective:900px}
+.prod{scroll-snap-align:center;background:var(--stage);border:1px solid var(--black);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform 300ms var(--ease-out)}
+.prod img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.prod .b{padding:16px 16px 20px;display:grid;gap:8px;flex:1;align-content:start}
+.prod h3{margin:0;font:700 22px/1.15 var(--ui);letter-spacing:.02em;text-transform:uppercase;color:var(--blush)}
+.prod .p{font:400 30px/1 var(--disp);letter-spacing:.03em;color:var(--white)}
+.prod .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.prod .btn{min-height:40px;padding:10px 14px;font-size:12px}
+.railnav{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.rnd{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
+/* Carta */
+.tabs{position:sticky;top:64px;z-index:20;background:rgba(6,26,54,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--black)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:500 14px/1 var(--ui);letter-spacing:.02em;text-transform:uppercase;padding:10px 16px;border-radius:15px;color:var(--blush);transition:background-color 200ms ease,color 200ms ease}
+.tab i{font-style:normal;display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--stage);color:var(--white);font-size:12px}
+.tab.on{background:var(--act);color:var(--white)}
+.tab.on i{background:rgba(0,0,0,.25)}
+.cat{padding-top:48px}
+.cat h3{font:400 clamp(40px,6vw,64px)/.9 var(--disp);letter-spacing:.03em;text-transform:uppercase;color:var(--coral);margin:0 0 20px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.cat h3 small{font:500 14px/1 var(--ui);letter-spacing:.02em;color:var(--blush)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.card{background:var(--stage);border:1px solid var(--black);border-radius:12px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-content:start}
+.card h4{margin:0;font:700 20px/1.15 var(--ui);letter-spacing:.02em;text-transform:uppercase;color:var(--white)}
+.card h4 em{font-style:normal;color:var(--blush)}
+.card p{grid-column:1/-1;margin:0;font-size:14px;line-height:1.5;color:#d9e4f2}
+.prices{display:flex;flex-direction:column;align-items:end;gap:4px}
+.pr{font:400 24px/1 var(--disp);letter-spacing:.03em;color:var(--coral);white-space:nowrap}
+.pr small{font:500 12px/1 var(--ui);color:var(--blush);margin-right:6px;letter-spacing:.02em}
+.adds{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.adds span{border:1px solid var(--blush);color:var(--blush);border-radius:15px;padding:10px 16px;font:500 14px/1 var(--ui);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.adds b{color:var(--white);margin-left:6px}
+.note{color:var(--blush);font-size:14px;margin:28px 0 0}
+/* Galería 3D */
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:min(64vw,340px);gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px calc(50% - min(32vw,170px)) 40px;perspective:1000px;scrollbar-width:none}
+.flow button{scroll-snap-align:center;border:0;padding:0;background:none;cursor:zoom-in;transform-style:preserve-3d}
+.flow figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--black);transform-origin:center;will-change:transform;box-shadow:0 30px 40px -24px rgba(0,0,0,.6)}
+.flow img{width:100%;aspect-ratio:4/5;object-fit:cover}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,980px);max-height:92svh;color:var(--white)}
+dialog::backdrop{background:rgba(2,10,24,.86)}
+dialog[open]{animation:pop 250ms var(--ease-out)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+dialog img{max-height:80svh;width:auto;margin:0 auto;border-radius:12px}
+.lbbar{display:flex;justify-content:center;gap:8px;margin-top:12px}
+/* Visita */
+.visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
+.feat{background:var(--stage);border:1px solid var(--black);border-radius:38px;padding:clamp(24px,4vw,40px)}
+.feat dl{margin:0;display:grid;gap:20px}
+.feat dt{font:500 14px/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.feat dd{margin:0;font:700 24px/1.15 var(--ui);letter-spacing:.02em}
+.feat dd span{display:block;font:400 18px/1.4 var(--ui);color:var(--blush)}
+.feat .ctas{justify-content:flex-start}
+.store{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:4/5;perspective:900px}
+.store img{width:100%;height:100%;object-fit:cover;border-radius:58% 42% 47% 53% / 44% 52% 48% 56%;animation:bob2 7s var(--ease-io) infinite alternate}
+@keyframes bob2{from{transform:rotateY(-8deg) rotateX(4deg)}to{transform:rotateY(8deg) rotateX(-4deg) translateY(-10px)}}
+footer{background:var(--black);padding:28px 0;margin-top:64px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--blush)}
+footer .logo{font-size:24px}
+@media(max-width:900px){.links{display:none}.visit{grid-template-columns:minmax(0,1fr)}.store{width:min(100%,360px);order:-1}}
+@media(max-width:700px){
+.hero{padding:40px 0 56px;min-height:auto;display:block}
+.scene{position:relative;inset:auto;height:300px;margin:0 auto 8px;max-width:420px}
+.disp{font-size:clamp(56px,17vw,96px)}
+.eye{font-size:14px}
+}
+@media(max-width:420px){.card{grid-template-columns:minmax(0,1fr)}.prices{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 16px}.nav .fill{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bub,.fish,.fish svg,.ph,.store img{animation:none}.in,dialog[open]{animation-name:fade}.scene,.prod{transition:none}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="sea" id="sea" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <symbol id="fish" viewBox="0 0 120 60"><path d="M8 30 C30 4 78 2 98 30 C78 58 30 56 8 30Z" fill="currentColor"/><path d="M96 30 L120 10 L114 30 L120 50Z" fill="currentColor"/><path d="M48 12 C56 2 70 4 74 12Z" fill="currentColor" opacity=".8"/><circle cx="28" cy="26" r="4" fill="#061a36"/><path d="M50 18 C58 30 58 30 50 44" stroke="#061a36" stroke-opacity=".35" stroke-width="3" fill="none"/></symbol>
+  </defs></svg>
+</div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#inicio"><img src="img/logo-round.webp" alt="">MR. CAMARÓN</a>
+  <nav class="links" aria-label="Principal"><a href="#favoritos">Favoritos</a><a href="#carta">Carta</a><a href="#galeria">Galería</a><a href="#visitanos">Visítanos</a></nav>
+  <a class="btn fill" href="https://wa.me/573112623883" target="_blank" rel="noopener" style="margin-left:auto">WhatsApp <span aria-hidden="true">›</span></a>
+</div></header>
+
+<section class="hero" id="inicio">
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="ph" style="--s:clamp(140px,19vw,270px);left:4%;top:10%;--z:60px;--t:7s;--d:-1s;--blob:62% 38% 55% 45% / 48% 58% 42% 52%"><img src="img/h-shrimp.webp" alt=""></div>
+    <div class="ph" style="--s:clamp(120px,16vw,230px);right:5%;top:6%;--z:20px;--t:8s;--d:-3s;--blob:45% 55% 40% 60% / 60% 42% 58% 40%"><img src="img/h-cocktail.webp" alt=""></div>
+    <div class="ph" style="--s:clamp(130px,17vw,250px);left:8%;bottom:6%;--z:0px;--t:9s;--d:-5s;--blob:52% 48% 63% 37% / 41% 55% 45% 59%"><img src="img/h-ceviche.webp" alt=""></div>
+    <div class="ph" style="--s:clamp(140px,18vw,260px);right:7%;bottom:8%;--z:80px;--t:7.5s;--d:-2s;--blob:38% 62% 46% 54% / 55% 45% 55% 45%"><img src="img/h-cazuela.webp" alt=""></div>
+  </div>
+  <div class="copy wrap">
+    <p class="eye in">◂ Comida de mar en Modelia ▸</p>
+    <h1 class="disp in in2">El mar llegó<span>(a Bogotá)</span></h1>
+    <p class="lead in in3">Ceviches de cuatro costas, ostras, langostinos, cazuela caliente y cócteles que saben a playa. Todos los días, de 10:00 a. m. a 9:00 p. m.</p>
+    <div class="ctas in in4"><a class="btn fill" href="#carta">Ver la carta <span aria-hidden="true">›</span></a><a class="btn ghost" href="#visitanos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a></div>
+  </div>
+</section>
+
+<section class="sec" id="favoritos">
+  <div class="wrap open"><p class="eye">◂ Lo que más se pide ▸</p><h2 class="h2">Los favoritos</h2></div>
+  <div class="rail" id="rail"></div>
+  <div class="railnav"><button class="btn ghost rnd" id="rp" aria-label="Anterior">‹</button><button class="btn ghost rnd" id="rn" aria-label="Siguiente">›</button></div>
+</section>
+
+<section class="sec" id="carta" style="padding-bottom:0">
+  <div class="wrap open"><p class="eye">◂ <span id="nAll">42</span> platos y bebidas ▸</p><h2 class="h2">La carta</h2><p class="sub">Precios en pesos colombianos (COP).</p></div>
+</section>
+<div class="carta">
+<nav class="tabs" aria-label="Categorías de la carta"><div class="wrap" id="tabs"></div></nav>
+<div class="wrap" id="menu"></div>
+</div>
+
+<section class="sec" id="galeria">
+  <div class="wrap open"><p class="eye">◂ Así se vive Mr. Camarón ▸</p><h2 class="h2">La galería</h2><p class="sub">Desliza, o usa las flechas. Toca una foto para verla en grande.</p></div>
+  <div class="flow" id="flow" tabindex="0" aria-label="Galería de fotos"></div>
+  <div class="railnav"><button class="btn ghost rnd" id="gp" aria-label="Foto anterior">‹</button><button class="btn ghost rnd" id="gn" aria-label="Foto siguiente">›</button></div>
+</section>
+
+<section class="sec" id="visitanos">
+  <div class="wrap open"><p class="eye">◂ Barrio Modelia, Bogotá ▸</p><h2 class="h2">Te esperamos</h2></div>
+  <div class="wrap visit">
+    <div class="feat">
+      <dl>
+        <div><dt>Dirección</dt><dd>Cra 82 # 23 B – 07<span>Barrio Modelia, Bogotá</span></dd></div>
+        <div><dt>Horario</dt><dd>Lunes a domingo<span>10:00 a. m. – 9:00 p. m.</span></dd></div>
+        <div><dt>WhatsApp</dt><dd>311 262 3883<span>Pedidos y reservas</span></dd></div>
+        <div><dt>Instagram</dt><dd>@mrcamaron_bogota</dd></div>
+      </dl>
+      <div class="ctas" style="margin-top:28px">
+        <a class="btn fill" href="https://wa.me/573112623883" target="_blank" rel="noopener">Escríbenos <span aria-hidden="true">›</span></a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cra+82+%2323B-07+Modelia+Bogot%C3%A1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Abrir mapa</a>
+        <a class="btn ghost" href="https://www.instagram.com/mrcamaron_bogota/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="store"><img src="img/g/02.webp" alt="Fachada de Mr. Camarón con su letrero, mesas en la terraza y el mural de mar adentro"></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><a class="logo" href="#inicio">MR. CAMARÓN</a><span>Cra 82 # 23 B – 07, Modelia, Bogotá · Lunes a domingo, 10:00 a. m. – 9:00 p. m. · WhatsApp 311 262 3883</span></div></footer>
+
+<dialog id="lb" aria-label="Foto ampliada"><img id="lbi" alt=""><div class="lbbar"><button class="btn ghost rnd" id="lp" aria-label="Anterior">‹</button><button class="btn fill" id="lc">Cerrar</button><button class="btn ghost rnd" id="ln" aria-label="Siguiente">›</button></div></dialog>
+
+<script>
+{
+const food=[
+ {id:"ceviches",t:"Ceviches",items:[
+  ["Ceviche","Caribe","Camarones frescos, jugos cítricos, cebolla morada y cilantro, bañados con nuestra salsa cremosa. Con galletas de soda.",[["Tamaño 1","23.800"],["Tamaño 2","32.100"],["Tamaño 3","35.300"]]],
+  ["Ceviche","Pacífico","Camarones frescos con cebolla en julianas y cilantro, bañados con nuestra salsa cítrica. Con aguacate o galletas de soda.",["35.300"]],
+  ["Ceviche","Mexicano","Camarones frescos, cebolla morada en julianas, cilantro, tomate, pepino y mango, bañados con leche de tigre. Con aguacate.",["38.400"]],
+  ["Ceviche","Peruano","Pescado blanco fresco, jugos cítricos, cebolla morada en julianas, cilantro, leche de tigre y maíz tostado. Con aguacate.",["43.600"]],
+  ["Ceviche","Chicharrón","Trozos de chicharrón fresco, cebolla morada en julianas, cilantro y especias, bañados con salsa cítrica. Con aguacate o patacón.",["32.100"]],
+  ["Ceviche","Bomba","Mariscos frescos, jugos cítricos, cebolla morada finamente picada, cilantro y especias, con nuestra salsa cremosa. Con galletas de soda.",["37.300"]],
+  ["Ceviche","Mixto","Ostras y camarones frescos marinados en cítricos, con cebolla morada y cilantro, bañados en salsa cremosa o cítrica. Con galletas de soda.",["37.300"]]]},
+ {id:"ostras",t:"Ostras",items:[
+  ["Ostras","en vino","Ostras frescas marinadas en vino blanco, con vino Sansón, vino tinto, brandy, sabajón, huevos de codorniz, vitaminas, kola granulada, Vitacerebrina y multivitamínico. Con galletas de soda.",["34.200"]],
+  ["Ostras","en naranja","Ostras marinadas en jugo de naranja con kola granulada, vitaminas, Vitacerebrina y multivitamínico. Con galletas de soda.",["34.200"]],
+  ["Ostras","en salsa","Ostras frescas cubiertas con nuestra salsa cremosa, jugos cítricos, cebolla morada finamente picada, cilantro y zumo de limón. Con galletas de soda.",["34.200"]]]},
+ {id:"entradas",t:"Entradas",items:[
+  ["Camarones","al ajillo","4 canastas de plátano rellenas de camarones salteados con ajo, jugos cítricos y especias. Con nuestra salsa cremosa.",["34.200"]],
+  ["Encocado","de camarón","4 canastas de plátano crujientes rellenas de camarones en salsa cremosa de coco con especias y hierbas frescas. Con salsa cremosa.",["34.200"]],
+  ["Aros de calamar","apanados","10 aros de calamar fresco, apanados y fritos a la perfección. Con nuestra salsa cremosa.",["23.800"]],
+  ["Langostinos","apanados","4 langostinos marinados en cítricos y especias, cubiertos de pan rallado para un toque crujiente. Con salsa cremosa.",["34.200"]]]},
+ {id:"fuertes",t:"Platos fuertes",items:[
+  ["Pincho","de langostino","4 langostinos marinados en cítricos y especias, en pincho con vegetales o piña caramelizada, bañados en salsa barbacoa. Con pan tostado.",["42.500"]],
+  ["Cazuela","de mariscos","Mejillones, calamar, pulpo, camarones y palmitos en una salsa rica con verduras y especias, servida en cazuela caliente. Con arroz con coco o blanco, patacones y aguacate.",[["Opción 1","46.700"],["Opción 2","55.000"]]],
+  ["Trucha","al ajillo","Trucha fresca con ajo finamente picado, jugos cítricos, hierbas y especias. Con arroz con coco o blanco, ensalada, papa a la francesa o patacón.",["43.600"]],
+  ["Mr.","churrasco","Corte de res seleccionado de 300 g, tierno, jugoso y asado a la perfección. Con arroz blanco o ensalada, papa a la francesa o yuca.",["43.600"]],
+  ["Mr.","pechuga","Pechuga de pollo fresca marinada en finas hierbas y especias. Con arroz blanco o ensalada, papa a la francesa o yuca.",["41.500"]],
+  ["Mojarra","frita","Pescado fresco marinado en especias y hierbas, frito: crujiente por fuera y suave por dentro. Con arroz blanco, ensalada, patacón o papa a la francesa.",["37.300"]],
+  ["Ensalada verde","con salmón","Vegetales frescos, tomate cherry, aguacate y salmón a la plancha con especias y finas hierbas, con una salsa ligera.",["25.900"]]]},
+ {id:"infantil",t:"Menú infantil",items:[
+  ["Menú","infantil","Nuggets de pollo o de pescado con papa a la francesa, y bebida o Alpinito.",["27.900"]]],
+  adds:[["Papa francesa","5.200"],["Yuca","5.200"],["Patacón","5.200"],["Ensalada","5.200"],["Arroz","5.200"]],addT:"Adiciones"}
+];
+const drinks=[
+ {id:"vitaminicas",t:"Bebidas vitamínicas",items:[
+  ["Berraquillo","vitamínico","Borojó, leche deslactosada, kola granulada, vitaminas, sabajón y huevo de codorniz. Con galletas.",["20.800"]],
+  ["Berraquillo","energizante","Borojó, chontaduro, leche deslactosada, complejo B, vitaminas, vino, sabajón, kola granulada, huevo de codorniz, multivitamínico y cangrejo.",["25.000"]],
+  ["Berraquillo","afrodisíaco","Borojó, chontaduro, leche deslactosada, complejo B, vitaminas, vino, sabajón, kola granulada, huevo de codorniz, multivitamínico, cangrejo y ostras. Con galletas.",["31.200"]]],
+  adds:[["Vitafer","5.200"],["Meromacho","5.200"]],addT:"Adiciones"},
+ {id:"refrescantes",t:"Bebidas refrescantes",small:1,items:[
+  ["Limonada","natural","Fresca, ácida y dulce, con sabor a limón fresco.",["8.300"]],
+  ["Limonada","de coco","Jugo de limón, leche de coco y un toque de azúcar natural.",["11.400"]],
+  ["Limonada","cerezada","Dulce y ligeramente ácida, con limón fresco y cereza.",["11.400"]],
+  ["Limonada","de hierbabuena","Refrescante y ligeramente dulce, con limón fresco y hierbabuena.",["11.400"]],
+  ["Daiquirí","de fresa","Limón, fresas maduras y un toque de azúcar natural.",["13.500"]],
+  ["Mangonada","","Fresca, dulce y tropical, con mango, hielo y azúcar natural.",["13.500"]],
+  ["Verde","agridulce","Ligeramente herbal, con kiwi, uvas verdes frescas y azúcar natural.",["15.600"]],
+  ["Jugos","naturales","Sin aditivos ni conservantes. Mango, fresa, mora, maracuyá o lulo.",[["En agua","8.800"],["En leche","9.900"]]]]},
+ {id:"cocteles",t:"Cócteles",small:1,items:[
+  ["Machu Picchu","","Exótico: granadina, jugo de naranja, pisco y licor de menta.",["18.700"]],
+  ["Molotov","","Explosivo: granadina, curazao, jugo de naranja y vodka.",["26.000"]],
+  ["Barbados","sorpresa","Tropical: granadina, jugo de naranja, ron y curazao.",["18.700"]],
+  ["Laguna","azul","Fresco y tropical: vodka, curazao y limonada.",["26.000"]],
+  ["Margarita","","Cítrico y tradicional: tequila, licor de naranja y zumo de limón.",["26.000"]],
+  ["Mojito","","Cítrico y tradicional, refrescante y bien frío.",["20.800"]],
+  ["Piña","colada","Tropical y cremoso: ron, piña y crema de coco.",["23.900"]],
+  ["Cuba","libre","Dulce y ligeramente cítrico: ron, zumo de limón y Coca-Cola.",["20.800"]],
+  ["Daiquirí","","Delicioso y clásico: ron, zumo de limón y fruta picada.",["23.900"]]]}
+];
+
+const favs=[
+ ["Cazuela de mariscos","f-cazuela","Desde $46.700","fuertes"],
+ ["Ceviche Caribe","f-copa","Desde $23.800","ceviches"],
+ ["Langostinos apanados","f-langostinos","$34.200","entradas"],
+ ["Mojarra frita","f-mojarra","$37.300","fuertes"],
+ ["Camarones al ajillo","f-canastas","$34.200","entradas"],
+ ["Ceviche Pacífico","f-ceviche","$35.300","ceviches"],
+ ["Ensalada verde con salmón","f-ensalada","$25.900","fuertes"],
+ ["Cócteles de la casa","f-coctel","Desde $18.700","cocteles"]];
+const gal=[["Mesa con ceviche, cazuela y jugos",0],["Clienta probando un ceviche",1],["Fachada del restaurante",2],["Salón con mural de mar",3],["Mesas junto al acuario pintado",4],["Pareja brindando",5],["Canastas de plátano rellenas",6],["Brindis con cócteles",7],["Chef con platos de mar",8],["Cócteles y patacones",9],["Cócteles frente al mar pintado",10],["Mesa para compartir",11],["Amigas brindando",12],["Manos tomando canastas de camarón",13],["Mesa recomendada",14],["Clienta con cóctel azul",15],["Mesa completa vista desde arriba",16],["Terraza de Mr. Camarón",17],["El sabor del mar en el corazón de Bogotá",18],["Pedido para llevar",19]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Mar: burbujas y peces */
+const sea=$("sea");let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;let h="";
+for(let i=0;i<3;i++)h+=`<div class="ray" style="left:${10+i*30+r()*10}%;opacity:${(.5+r()*.5).toFixed(2)}"></div>`;
+for(let i=0;i<22;i++){const z=6+r()*22;h+=`<div class="bub" style="left:${(r()*100).toFixed(1)}%;width:${z.toFixed(0)}px;height:${z.toFixed(0)}px;--dx:${((r()-.5)*80).toFixed(0)}px;animation-duration:${(12+r()*18).toFixed(1)}s;animation-delay:-${(r()*30).toFixed(1)}s"></div>`}
+const fc=["#ffc7c6","#ff5a5f","#5ec8f2","#ffc233","#9fd8ff"];
+for(let i=0;i<8;i++){const w=36+r()*70;h+=`<div class="fish${i%2?" rev":""}" style="top:${(8+r()*80).toFixed(0)}%;--w:${w.toFixed(0)}px;color:${fc[i%fc.length]};animation-duration:${(26+r()*30).toFixed(0)}s;animation-delay:-${(r()*40).toFixed(0)}s;opacity:${(.3+r()*.35).toFixed(2)}"><svg viewBox="0 0 120 60"><use href="#fish"/></svg></div>`}
+sea.insertAdjacentHTML("beforeend",h);
+/* Hero 3D con el puntero */
+const scene=$("scene");
+if(fine&&!calm){addEventListener("pointermove",e=>{if(scrollY>innerHeight)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;scene.style.transform=`rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg)`},{passive:true})}
+/* Favoritos */
+const wa=n=>"https://wa.me/573112623883?text="+encodeURIComponent("Hola Mr. Camarón, quiero pedir: "+n);
+$("rail").innerHTML=favs.map(f=>`<article class="prod"><img src="img/${f[1]}.webp" alt="${esc(f[0])}" loading="lazy"><div class="b"><h3>${esc(f[0])}</h3><span class="p">${esc(f[2])}</span><div class="row"><a class="btn fill" href="#${f[3]}">Ver en la carta <span aria-hidden="true">›</span></a><a class="btn ghost" href="${wa(f[0])}" target="_blank" rel="noopener">Pedir</a></div></div></article>`).join("");
+const rail=$("rail");const step=el=>el.firstElementChild?el.firstElementChild.getBoundingClientRect().width+16:300;
+$("rp").onclick=()=>rail.scrollBy({left:-step(rail),behavior:calm?"auto":"smooth"});
+$("rn").onclick=()=>rail.scrollBy({left:step(rail),behavior:calm?"auto":"smooth"});
+if(fine&&!calm){rail.addEventListener("pointermove",e=>{const c=e.target.closest(".prod");if(!c)return;const b=c.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`rotateY(${(x*12).toFixed(1)}deg) rotateX(${(-y*10).toFixed(1)}deg) translateZ(10px)`});rail.addEventListener("pointerout",e=>{const c=e.target.closest(".prod");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
+/* Móvil: inclinar el celular (giroscopio) o pasar el dedo mueve las imágenes en 3D */
+if(!fine&&!calm){
+const hero=document.querySelector(".hero"),cards=[...rail.querySelectorAll(".prod")];
+const gyro={x:0,y:0},now={x:0,y:0};let base=null,raf=0,heroTouch=null,cardTouch=null;
+const clamp=v=>Math.max(-1,Math.min(1,v));
+const tiltScene=(x,y)=>{scene.style.transform=`rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*11).toFixed(2)}deg)`};
+const tiltCard=(c,x,y,z)=>{c.style.transform=`rotateY(${(x*14).toFixed(1)}deg) rotateX(${(-y*12).toFixed(1)}deg) translateZ(${z}px)`};
+const loop=()=>{raf=0;now.x+=(gyro.x-now.x)*.14;now.y+=(gyro.y-now.y)*.14;
+ if(!heroTouch)tiltScene(now.x*.5,now.y*.5);
+ for(const c of cards)if(c!==cardTouch)tiltCard(c,now.x*.45,now.y*.45,0);
+ if(Math.abs(gyro.x-now.x)+Math.abs(gyro.y-now.y)>.002)raf=requestAnimationFrame(loop)};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+const onTilt=e=>{if(e.beta==null||e.gamma==null)return;const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+ let fb=e.beta,lr=e.gamma;if(ang===90){fb=-e.gamma;lr=e.beta}else if(ang===-90||ang===270){fb=e.gamma;lr=-e.beta}
+ if(base===null)base=fb;base+=(fb-base)*.01;
+ gyro.x=clamp(lr/25);gyro.y=clamp((fb-base)/25);
+ scene.classList.add("live");cards.forEach(c=>{if(c!==cardTouch)c.classList.add("live")});kick()};
+const startGyro=()=>addEventListener("deviceorientation",onTilt,{passive:true});
+const DOE=window.DeviceOrientationEvent;
+if(DOE&&typeof DOE.requestPermission==="function"){
+ /* iPhone: Safari pide permiso tras el primer toque */
+ const ask=e=>{if(e.target.closest("a,button"))return;removeEventListener("touchend",ask);DOE.requestPermission().then(r=>{if(r==="granted")startGyro()}).catch(()=>{})};
+ addEventListener("touchend",ask,{passive:true});
+}else if(DOE){startGyro()}
+/* Dedo sobre la portada */
+const heroXY=t=>{const b=hero.getBoundingClientRect();return[clamp(((t.clientX-b.left)/b.width-.5)*2),clamp(((t.clientY-b.top)/b.height-.5)*2)]};
+hero.addEventListener("touchstart",e=>{heroTouch=e.touches[0];scene.classList.add("live");const[x,y]=heroXY(heroTouch);tiltScene(x*.5,y*.5)},{passive:true});
+hero.addEventListener("touchmove",e=>{heroTouch=e.touches[0];const[x,y]=heroXY(heroTouch);tiltScene(x*.5,y*.5)},{passive:true});
+const heroEnd=()=>{heroTouch=null;scene.classList.remove("live");tiltScene(now.x*.5,now.y*.5);setTimeout(()=>{if(!heroTouch&&base!==null)scene.classList.add("live")},600)};
+hero.addEventListener("touchend",heroEnd,{passive:true});hero.addEventListener("touchcancel",heroEnd,{passive:true});
+/* Dedo sobre las tarjetas de favoritos */
+const cardXY=(c,t)=>{const b=c.getBoundingClientRect();return[clamp(((t.clientX-b.left)/b.width-.5)*2),clamp(((t.clientY-b.top)/b.height-.5)*2)]};
+rail.addEventListener("touchstart",e=>{const c=e.target.closest(".prod");if(!c)return;cardTouch=c;c.classList.add("live");const[x,y]=cardXY(c,e.touches[0]);tiltCard(c,x*.5,y*.5,10)},{passive:true});
+rail.addEventListener("touchmove",e=>{if(!cardTouch)return;const[x,y]=cardXY(cardTouch,e.touches[0]);tiltCard(cardTouch,x*.5,y*.5,10)},{passive:true});
+const cardEnd=()=>{const c=cardTouch;if(!c)return;cardTouch=null;c.classList.remove("live");tiltCard(c,now.x*.45,now.y*.45,0);setTimeout(()=>{if(c!==cardTouch&&base!==null)c.classList.add("live")},300)};
+rail.addEventListener("touchend",cardEnd,{passive:true});rail.addEventListener("touchcancel",cardEnd,{passive:true});
+}
+/* Carta */
+const all=[...food,...drinks];
+$("nAll").textContent=all.reduce((n,c)=>n+c.items.length,0);
+const pr=p=>Array.isArray(p)?`<span class="pr"><small>${esc(p[0])}</small>$${esc(p[1])}</span>`:`<span class="pr">$${esc(p)}</span>`;
+const card=d=>`<article class="card"><h4>${esc(d[0])}${d[1]?` <em>${esc(d[1])}</em>`:""}</h4><div class="prices">${d[3].map(pr).join("")}</div><p>${esc(d[2])}</p></article>`;
+$("menu").innerHTML=all.map(c=>`<section class="cat" id="${c.id}"><h3>${esc(c.t)}<small>${c.items.length} ${c.items.length===1?"opción":"opciones"}</small></h3><div class="grid">${c.items.map(card).join("")}</div>${c.adds?`<div class="adds">${c.adds.map(a=>`<span>${esc(a[0])}<b>$${esc(a[1])}</b></span>`).join("")}</div>`:""}</section>`).join("")+`<p class="note">Los tamaños del Ceviche Caribe y las opciones de la Cazuela de mariscos van según la carta del restaurante.</p>`;
+const tabs=$("tabs");
+tabs.innerHTML=all.map(c=>`<a class="tab" href="#${c.id}" data-id="${c.id}">${esc(c.t)}<i>${c.items.length}</i></a>`).join("");
+const tl=[...tabs.querySelectorAll("a")];
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){tl.forEach(l=>l.classList.toggle("on",l.dataset.id===e.target.id));const a=tl.find(l=>l.dataset.id===e.target.id);if(a)tabs.scrollTo({left:a.offsetLeft-24,behavior:calm?"auto":"smooth"})}}},{rootMargin:"-35% 0px -60% 0px"});
+all.forEach(c=>io.observe($(c.id)));
+/* Galería 3D (coverflow) */
+const flow=$("flow");
+flow.innerHTML=gal.map((g,i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(g[0])}"><figure><img src="img/g/${String(g[1]).padStart(2,"0")}.webp" alt="${esc(g[0])}" loading="lazy"></figure></button>`).join("");
+const figs=[...flow.querySelectorAll("figure")];let tick=0;
+const paint=()=>{tick=0;const fb=flow.getBoundingClientRect(),mid=fb.left+fb.width/2;for(const f of figs){const b=f.parentElement.getBoundingClientRect();const d=Math.max(-3,Math.min(3,(b.left+b.width/2-mid)/b.width));const a=Math.abs(d);f.style.transform=calm?`scale(${(1-Math.min(a,1)*.12).toFixed(3)})`:`rotateY(${(-d*38).toFixed(1)}deg) translateZ(${(-a*120).toFixed(0)}px) scale(${(1-Math.min(a,1)*.06).toFixed(3)})`;f.style.opacity=(1-Math.min(a,2)*.22).toFixed(2);f.parentElement.style.zIndex=String(100-Math.round(a*10))}};
+flow.addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(paint)},{passive:true});
+const flowRO=new ResizeObserver(paint);flowRO.observe(flow);
+const cur=()=>{const fb=flow.getBoundingClientRect(),mid=fb.left+fb.width/2;let best=0,bd=1e9;figs.forEach((f,i)=>{const b=f.parentElement.getBoundingClientRect();const d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;best=i}});return best};
+const go=i=>{i=Math.max(0,Math.min(figs.length-1,i));figs[i].parentElement.scrollIntoView({behavior:calm?"auto":"smooth",inline:"center",block:"nearest"})};
+$("gp").onclick=()=>go(cur()-1);$("gn").onclick=()=>go(cur()+1);
+flow.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(cur()-1)}if(e.key==="ArrowRight"){e.preventDefault();go(cur()+1)}});
+/* Lightbox */
+const lb=$("lb"),lbi=$("lbi");let li=0;
+const show=i=>{li=(i+gal.length)%gal.length;lbi.src=`img/g/${String(gal[li][1]).padStart(2,"0")}.webp`;lbi.alt=gal[li][0]};
+flow.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;if(i!==cur()){go(i);return}show(i);try{lb.showModal()}catch(_){lb.setAttribute("open","")}});
+$("lp").onclick=()=>show(li-1);$("ln").onclick=()=>show(li+1);$("lc").onclick=()=>lb.close();
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(li-1);if(e.key==="ArrowRight")show(li+1)});
+}
+</script>
+</body>
+</html>
