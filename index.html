@@ -71,6 +71,8 @@ a{color:inherit}
 .hero{position:relative;min-height:min(100svh - 64px,900px);display:grid;place-items:center;text-align:center;padding:72px 0 96px;perspective:1100px}
 .scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 600ms var(--ease-out)}
 .live{transition:none!important}
+.ph{transition:translate 600ms var(--ease-out)}
+.scene.live .ph{transition:none}
 .ph{position:absolute;width:var(--s);aspect-ratio:1;transform:translateZ(var(--z));animation:bob var(--t) var(--ease-io) var(--d) infinite alternate}
 .ph img{width:100%;height:100%;object-fit:cover;border-radius:var(--blob)}
 @keyframes bob{from{transform:translateZ(var(--z)) rotateX(6deg) rotateY(-10deg) translateY(0)}to{transform:translateZ(var(--z)) rotateX(-6deg) rotateY(10deg) translateY(-14px)}}
@@ -326,8 +328,9 @@ if(!fine&&!calm){
 const hero=document.querySelector(".hero"),cards=[...rail.querySelectorAll(".prod")];
 const gyro={x:0,y:0},now={x:0,y:0};let base=null,raf=0,heroTouch=null,cardTouch=null;
 const clamp=v=>Math.max(-1,Math.min(1,v));
-const tiltScene=(x,y)=>{scene.style.transform=`rotateY(${(x*14).toFixed(2)}deg) rotateX(${(-y*11).toFixed(2)}deg)`};
-const tiltCard=(c,x,y,z)=>{c.style.transform=`rotateY(${(x*14).toFixed(1)}deg) rotateX(${(-y*12).toFixed(1)}deg) translateZ(${z}px)`};
+const phs=[...scene.querySelectorAll(".ph")],depth=[34,20,14,42];
+const tiltScene=(x,y)=>{scene.style.transform=`rotateY(${(x*30).toFixed(2)}deg) rotateX(${(-y*22).toFixed(2)}deg)`;phs.forEach((ph,i)=>{ph.style.translate=`${(x*depth[i]*2).toFixed(1)}px ${(y*depth[i]*1.4).toFixed(1)}px`})};
+const tiltCard=(c,x,y,z)=>{c.style.transform=`rotateY(${(x*24).toFixed(1)}deg) rotateX(${(-y*18).toFixed(1)}deg) translateZ(${z}px)`};
 const loop=()=>{raf=0;now.x+=(gyro.x-now.x)*.14;now.y+=(gyro.y-now.y)*.14;
  if(!heroTouch)tiltScene(now.x*.5,now.y*.5);
  for(const c of cards)if(c!==cardTouch)tiltCard(c,now.x*.45,now.y*.45,0);
@@ -335,15 +338,16 @@ const loop=()=>{raf=0;now.x+=(gyro.x-now.x)*.14;now.y+=(gyro.y-now.y)*.14;
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 const onTilt=e=>{if(e.beta==null||e.gamma==null)return;const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
  let fb=e.beta,lr=e.gamma;if(ang===90){fb=-e.gamma;lr=e.beta}else if(ang===-90||ang===270){fb=e.gamma;lr=-e.beta}
- if(base===null)base=fb;base+=(fb-base)*.01;
- gyro.x=clamp(lr/25);gyro.y=clamp((fb-base)/25);
+ if(base===null)base=fb;base+=(fb-base)*.002;
+ gyro.x=clamp(lr/20);gyro.y=clamp((fb-base)/20);
  scene.classList.add("live");cards.forEach(c=>{if(c!==cardTouch)c.classList.add("live")});kick()};
 const startGyro=()=>addEventListener("deviceorientation",onTilt,{passive:true});
 const DOE=window.DeviceOrientationEvent;
 if(DOE&&typeof DOE.requestPermission==="function"){
  /* iPhone: Safari pide permiso tras el primer toque */
- const ask=e=>{if(e.target.closest("a,button"))return;removeEventListener("touchend",ask);DOE.requestPermission().then(r=>{if(r==="granted")startGyro()}).catch(()=>{})};
- addEventListener("touchend",ask,{passive:true});
+ let asking=false;
+ const ask=()=>{if(asking)return;asking=true;DOE.requestPermission().then(r=>{removeEventListener("click",ask,true);if(r==="granted")startGyro()}).catch(()=>{asking=false})};
+ addEventListener("click",ask,true);
 }else if(DOE){startGyro()}
 /* Dedo sobre la portada */
 const heroXY=t=>{const b=hero.getBoundingClientRect();return[clamp(((t.clientX-b.left)/b.width-.5)*2),clamp(((t.clientY-b.top)/b.height-.5)*2)]};
