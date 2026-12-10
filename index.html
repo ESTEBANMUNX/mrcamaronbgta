@@ -71,6 +71,7 @@ a{color:inherit}
 .hero{position:relative;min-height:min(100svh - 64px,900px);display:grid;place-items:center;text-align:center;padding:72px 0 96px;perspective:1100px}
 .scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 600ms var(--ease-out)}
 .live{transition:none!important}
+.motion{position:fixed;left:16px;bottom:16px;z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .ph{transition:translate 600ms var(--ease-out)}
 .scene.live .ph{transition:none}
 .ph{position:absolute;width:var(--s);aspect-ratio:1;transform:translateZ(var(--z));animation:bob var(--t) var(--ease-io) var(--d) infinite alternate}
@@ -324,7 +325,7 @@ $("rp").onclick=()=>rail.scrollBy({left:-step(rail),behavior:calm?"auto":"smooth
 $("rn").onclick=()=>rail.scrollBy({left:step(rail),behavior:calm?"auto":"smooth"});
 if(fine&&!calm){rail.addEventListener("pointermove",e=>{const c=e.target.closest(".prod");if(!c)return;const b=c.getBoundingClientRect();const x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`rotateY(${(x*12).toFixed(1)}deg) rotateX(${(-y*10).toFixed(1)}deg) translateZ(10px)`});rail.addEventListener("pointerout",e=>{const c=e.target.closest(".prod");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
 /* Móvil: inclinar el celular (giroscopio) o pasar el dedo mueve las imágenes en 3D */
-if(!fine&&!calm){
+if(!calm&&(!fine||navigator.maxTouchPoints>0)){
 const hero=document.querySelector(".hero"),cards=[...rail.querySelectorAll(".prod")];
 const gyro={x:0,y:0},now={x:0,y:0};let base=null,raf=0,heroTouch=null,cardTouch=null;
 const clamp=v=>Math.max(-1,Math.min(1,v));
@@ -336,7 +337,10 @@ const loop=()=>{raf=0;now.x+=(gyro.x-now.x)*.14;now.y+=(gyro.y-now.y)*.14;
  for(const c of cards)if(c!==cardTouch)tiltCard(c,now.x*.45,now.y*.45,0);
  if(Math.abs(gyro.x-now.x)+Math.abs(gyro.y-now.y)>.002)raf=requestAnimationFrame(loop)};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
-const onTilt=e=>{if(e.beta==null||e.gamma==null)return;const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+const dbg=/[?&]debug=1/.test(location.search)?document.body.appendChild(document.createElement("pre")):null;let evN=0,perm="no requerido";
+if(dbg){dbg.style.cssText="position:fixed;left:8px;right:8px;top:72px;z-index:99;pointer-events:none;margin:0;padding:10px;background:#000;color:#ffc7c6;font:12px/1.4 ui-monospace,monospace;border-radius:12px;white-space:pre-wrap"}
+const info=e=>{if(!dbg)return;dbg.textContent=`fine:${fine} touch:${navigator.maxTouchPoints} reducir-mov:${calm}\npermiso:${perm} eventos:${evN}\nbeta:${e&&e.beta!=null?e.beta.toFixed(1):"-"} gamma:${e&&e.gamma!=null?e.gamma.toFixed(1):"-"}\n${navigator.userAgent.slice(0,90)}`};info();
+const onTilt=e=>{evN++;info(e);if(e.beta==null||e.gamma==null)return;const ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
  let fb=e.beta,lr=e.gamma;if(ang===90){fb=-e.gamma;lr=e.beta}else if(ang===-90||ang===270){fb=e.gamma;lr=-e.beta}
  if(base===null)base=fb;base+=(fb-base)*.002;
  gyro.x=clamp(lr/20);gyro.y=clamp((fb-base)/20);
@@ -344,11 +348,14 @@ const onTilt=e=>{if(e.beta==null||e.gamma==null)return;const ang=(screen.orienta
 const startGyro=()=>addEventListener("deviceorientation",onTilt,{passive:true});
 const DOE=window.DeviceOrientationEvent;
 if(DOE&&typeof DOE.requestPermission==="function"){
- /* iPhone: Safari pide permiso tras el primer toque */
+ /* iPhone: Safari solo da permiso tras un toque; se pide en el primer toque y con el botón */
+ perm="pendiente";info();
+ const mb=document.createElement("button");mb.type="button";mb.className="btn fill motion";mb.textContent="Activar movimiento";document.body.appendChild(mb);
  let asking=false;
- const ask=()=>{if(asking)return;asking=true;DOE.requestPermission().then(r=>{removeEventListener("click",ask,true);if(r==="granted")startGyro()}).catch(()=>{asking=false})};
- addEventListener("click",ask,true);
-}else if(DOE){startGyro()}
+ const done=()=>{removeEventListener("touchend",ask,true);removeEventListener("click",ask,true);mb.remove()};
+ const ask=()=>{if(asking)return;asking=true;DOE.requestPermission().then(r=>{perm=r;info();done();if(r==="granted")startGyro()}).catch(err=>{perm="error: "+(err&&err.name);info();asking=false})};
+ addEventListener("touchend",ask,true);addEventListener("click",ask,true);mb.addEventListener("click",ask);
+}else if(DOE){startGyro()}else{perm="sin sensor";info()}
 /* Dedo sobre la portada */
 const heroXY=t=>{const b=hero.getBoundingClientRect();return[clamp(((t.clientX-b.left)/b.width-.5)*2),clamp(((t.clientY-b.top)/b.height-.5)*2)]};
 hero.addEventListener("touchstart",e=>{heroTouch=e.touches[0];scene.classList.add("live");const[x,y]=heroXY(heroTouch);tiltScene(x*.5,y*.5)},{passive:true});
