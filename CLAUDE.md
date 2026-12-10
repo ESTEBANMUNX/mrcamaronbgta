@@ -63,3 +63,7 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
 - Los avisos del revisor sobre la fuente Inter son una decisión de marca: no cambiarla sin permiso.
 - El aviso `undersized-ui-text` sobre "(a Bogotá)" es falso: el revisor no resuelve el `clamp()`; en el navegador
   mide 26–87 px. No achicar ni cambiar ese título por ese aviso.
+- `.claude/skills/caveman`, `ultracave`, `megacave`, `caveman-help`, `caveman-review`, `caveman-commit`
+  (de `JuliusBrussee/caveman`, solo las skills, sin el hook que lo activa solo). Respuestas ultra cortas para
+  ahorrar tokens. **Usarlas solo si el usuario escribe `/caveman` (o pide modo cavernícola)**; por defecto
+  responder normal, en español claro. Se apaga con "stop caveman" o "normal mode".
