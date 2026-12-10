@@ -1,0 +1,57 @@
+# Mr. Camarón Bogotá — memoria del proyecto
+
+Página web del restaurante de comida de mar **Mr. Camarón** (Barrio Modelia, Bogotá).
+El usuario habla español: responde siempre en español, claro y sin tecnicismos.
+
+## Reglas del dueño
+- **No eliminar funcionalidades ni cambiar el diseño** salvo que lo pidan expresamente.
+- **No exponer claves API ni credenciales** (nada de secretos en el repo ni en `vercel.json`).
+- Antes de cambios grandes de diseño, preguntar.
+
+## Dónde vive
+- Repo que publica Vercel: **`ESTEBANMUNX/mrcamaronbgta`** (rama `main`). Cada push a `main` se publica solo en
+  **https://mrcamaronbgta.vercel.app/** (tarda ~1 min).
+- `ESTEBANMUNX/MRcamaron` es una copia antigua (no la usa Vercel). Si existe en la sesión, mantenerla igual.
+- Aún no hay dominio propio. Cuando lo haya: conectarlo en Vercel → Settings → Domains, y volver absolutos
+  `og:image` y agregar `<link rel="canonical">` en `index.html`.
+
+## Tecnología
+- Sitio estático: un solo `index.html` con CSS y JS dentro. Sin build, sin npm, sin dependencias.
+- Fuentes propias en `fonts/` (Anton para títulos, Inter variable para texto), precargadas.
+- Imágenes WebP en `img/`: `h-*.webp` (fotos flotantes del inicio), `f-*.webp` (favoritos, 640×800),
+  `g/00–19.webp` (galería, 880×1100; `g/02` = fachada, también en "Visítanos"), `logo-round.webp`, `og.jpg`.
+- `vercel.json`: cabeceras de seguridad (CSP solo `self`), caché de imágenes 7 días y fuentes 1 año,
+  y la redirección `/resena`.
+- `.vercelignore` excluye `qr-resenas/` (archivos para imprimir, no van en la página).
+- Datos de la carta, favoritos y galería: arrays `food`, `drinks`, `favs`, `gal` en el JS de `index.html`.
+
+## Diseño (no cambiar sin permiso)
+- Paleta "azul y coral": fondo `#061a36`, escenario `#0c2c57`, coral `#ff5a5f`, acción `#e0303a`,
+  rosado `#ffc7c6`, barra de navegación negra.
+- Títulos enormes en Anton; botones tipo píldora; tarjetas con borde negro de 1px.
+- Fondo de mar fijo con rayos de luz, 22 burbujas y 8 peces SVG animados.
+- Inicio con escena 3D: en PC se inclina con el cursor; en celular con el giroscopio o pasando el dedo.
+  En iPhone hace falta el botón "Activar movimiento" (Apple exige un toque para dar permiso al sensor).
+  `?debug=1` muestra un panel de diagnóstico del sensor.
+- Favoritos en carrusel con inclinación 3D; carta con pestañas fijas; galería tipo coverflow 3D con visor.
+- Respeta "reducir movimiento" del sistema.
+
+## Datos del restaurante
+- Dirección: Cra 82 # 23 B - 07, Barrio Modelia, Bogotá.
+- WhatsApp: +57 311 262 3883 (`wa.me/573112623883`). Instagram: @mrcamaron_bogota.
+- Horario: lunes a domingo, 10:00 a. m. – 9:00 p. m.
+- Google Place ID: `ChIJM3G6UeedP44RKvexpeHMBt4`.
+
+## QR
+- `/resena` redirige a "Escribir reseña" en Google:
+  `https://search.google.com/local/writereview?placeid=ChIJM3G6UeedP44RKvexpeHMBt4`.
+  Para cambiar a dónde lleva el QR basta editar `redirects` en `vercel.json`; los QR impresos no cambian.
+- `qr-resenas/qr-resenas-google.png|svg`: QR de reseñas.
+- `qr-resenas/qr-pagina-divertido.png`: QR de la página con marco "¡Escanéame, pescadito!".
+  `qr-pagina-solo.png`: el mismo sin marco (logo al centro, corrección de errores alta).
+- La tarjeta NFC se descartó por ahora (el jefe dijo que no); está en el historial de git si la piden.
+
+## Cómo trabajar
+- Probar en local sirviendo la carpeta con cualquier servidor estático y revisar con Playwright
+  (celular y PC, sin errores en consola). Comparar capturas antes/después si el cambio no debe verse.
+- Commits en español, describiendo el cambio para el dueño.
