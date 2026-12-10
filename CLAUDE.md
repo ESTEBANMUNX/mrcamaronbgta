@@ -55,3 +55,9 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
 - Probar en local sirviendo la carpeta con cualquier servidor estático y revisar con Playwright
   (celular y PC, sin errores en consola). Comparar capturas antes/después si el cambio no debe verse.
 - Commits en español, describiendo el cambio para el dueño.
+
+## Skills del proyecto
+- `.claude/skills/impeccable` (de `pbakaus/impeccable`, copiada a mano porque la red bloquea impeccable.style):
+  skill de diseño + revisor automático (hooks en `.claude/settings.json`). Su motor se baja de GitHub releases
+  a `~/.impeccable/bin/`. Revisar a mano: `.claude/skills/impeccable/scripts/impeccable detect index.html`.
+- Los avisos del revisor sobre la fuente Inter son una decisión de marca: no cambiarla sin permiso.
