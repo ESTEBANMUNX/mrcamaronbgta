@@ -59,7 +59,7 @@
   "redirects": [
     {
       "source": "/resena",
-      "destination": "https://www.google.com/maps/search/?api=1&query=Mr.+Camar%C3%B3n+Cra+82+%2323B-07+Modelia+Bogot%C3%A1",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJM3G6UeedP44RKvexpeHMBt4",
       "permanent": false
     }
   ]
