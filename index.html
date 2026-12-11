@@ -130,7 +130,6 @@ a{color:inherit}
 .adds{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .adds span{border:1px solid var(--blush);color:var(--blush);border-radius:15px;padding:10px 16px;font:500 14px/1 var(--ui);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 .adds b{color:var(--white);margin-left:6px}
-.note{color:var(--blush);font-size:14px;margin:28px 0 0}
 /* Galería 3D */
 .flow{display:grid;grid-auto-flow:column;grid-auto-columns:min(64vw,340px);gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px calc(50% - min(32vw,170px)) 40px;perspective:1000px;scrollbar-width:none}
 .flow button{scroll-snap-align:center;border:0;padding:0;background:none;cursor:zoom-in;transform-style:preserve-3d}
@@ -270,7 +269,7 @@ const food=[
   ["Langostinos","apanados","4 langostinos marinados en cítricos y especias, cubiertos de pan rallado para un toque crujiente. Con salsa cremosa.",["34.200"]]]},
  {id:"fuertes",t:"Platos fuertes",items:[
   ["Pincho","de langostino","4 langostinos marinados en cítricos y especias, en pincho con vegetales o piña caramelizada, bañados en salsa barbacoa. Con pan tostado.",["42.500"]],
-  ["Cazuela","de mariscos","Mejillones, calamar, pulpo, camarones y palmitos en una salsa rica con verduras y especias, servida en cazuela caliente. Con arroz con coco o blanco, patacones y aguacate.",[["Opción 1","46.700"],["Opción 2","55.000"]]],
+  ["Cazuela","de mariscos","Mejillones, calamar, pulpo, camarones y palmitos en una salsa rica con verduras y especias, servida en cazuela caliente. Con arroz con coco o blanco, patacones y aguacate.",[["Pequeña","46.700"],["Mediana","55.000"]]],
   ["Trucha","al ajillo","Trucha fresca con ajo finamente picado, jugos cítricos, hierbas y especias. Con arroz con coco o blanco, ensalada, papa a la francesa o patacón.",["43.600"]],
   ["Mr.","churrasco","Corte de res seleccionado de 300 g, tierno, jugoso y asado a la perfección. Con arroz blanco o ensalada, papa a la francesa o yuca.",["43.600"]],
   ["Mr.","pechuga","Pechuga de pollo fresca marinada en finas hierbas y especias. Con arroz blanco o ensalada, papa a la francesa o yuca.",["41.500"]],
@@ -388,7 +387,7 @@ const all=[...food,...drinks];
 $("nAll").textContent=all.reduce((n,c)=>n+c.items.length,0);
 const pr=p=>Array.isArray(p)?`<span class="pr"><small>${esc(p[0])}</small>$${esc(p[1])}</span>`:`<span class="pr">$${esc(p)}</span>`;
 const card=d=>`<article class="card"><h4>${esc(d[0])}${d[1]?` <em>${esc(d[1])}</em>`:""}</h4><div class="prices">${d[3].map(pr).join("")}</div><p>${esc(d[2])}</p></article>`;
-$("menu").innerHTML=all.map(c=>`<section class="cat" id="${c.id}"><h3>${esc(c.t)}<small>${c.items.length} ${c.items.length===1?"opción":"opciones"}</small></h3><div class="grid">${c.items.map(card).join("")}</div>${c.adds?`<div class="adds">${c.adds.map(a=>`<span>${esc(a[0])}<b>$${esc(a[1])}</b></span>`).join("")}</div>`:""}</section>`).join("")+`<p class="note">Las opciones de la Cazuela de mariscos van según la carta del restaurante.</p>`;
+$("menu").innerHTML=all.map(c=>`<section class="cat" id="${c.id}"><h3>${esc(c.t)}<small>${c.items.length} ${c.items.length===1?"opción":"opciones"}</small></h3><div class="grid">${c.items.map(card).join("")}</div>${c.adds?`<div class="adds">${c.adds.map(a=>`<span>${esc(a[0])}<b>$${esc(a[1])}</b></span>`).join("")}</div>`:""}</section>`).join("");
 const tabs=$("tabs");
 tabs.innerHTML=all.map(c=>`<a class="tab" href="#${c.id}" data-id="${c.id}">${esc(c.t)}<i>${c.items.length}</i></a>`).join("");
 const tl=[...tabs.querySelectorAll("a")];
