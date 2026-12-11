@@ -252,7 +252,7 @@ footer .logo{font-size:24px;padding:10px 0}
 {
 const food=[
  {id:"ceviches",t:"Ceviches",items:[
-  ["Ceviche","Caribe","Camarones frescos, jugos cítricos, cebolla morada y cilantro, bañados con nuestra salsa cremosa. Con galletas de soda.",[["Tamaño 1","23.800"],["Tamaño 2","32.100"],["Tamaño 3","35.300"]]],
+  ["Ceviche","Caribe","Camarones frescos, jugos cítricos, cebolla morada y cilantro, bañados con nuestra salsa cremosa. Con galletas de soda.",[["Pequeño","23.800"],["Mediano","32.100"],["Grande","35.300"]]],
   ["Ceviche","Pacífico","Camarones frescos con cebolla en julianas y cilantro, bañados con nuestra salsa cítrica. Con aguacate o galletas de soda.",["35.300"]],
   ["Ceviche","Mexicano","Camarones frescos, cebolla morada en julianas, cilantro, tomate, pepino y mango, bañados con leche de tigre. Con aguacate.",["38.400"]],
   ["Ceviche","Peruano","Pescado blanco fresco, jugos cítricos, cebolla morada en julianas, cilantro, leche de tigre y maíz tostado. Con aguacate.",["43.600"]],
@@ -388,7 +388,7 @@ const all=[...food,...drinks];
 $("nAll").textContent=all.reduce((n,c)=>n+c.items.length,0);
 const pr=p=>Array.isArray(p)?`<span class="pr"><small>${esc(p[0])}</small>$${esc(p[1])}</span>`:`<span class="pr">$${esc(p)}</span>`;
 const card=d=>`<article class="card"><h4>${esc(d[0])}${d[1]?` <em>${esc(d[1])}</em>`:""}</h4><div class="prices">${d[3].map(pr).join("")}</div><p>${esc(d[2])}</p></article>`;
-$("menu").innerHTML=all.map(c=>`<section class="cat" id="${c.id}"><h3>${esc(c.t)}<small>${c.items.length} ${c.items.length===1?"opción":"opciones"}</small></h3><div class="grid">${c.items.map(card).join("")}</div>${c.adds?`<div class="adds">${c.adds.map(a=>`<span>${esc(a[0])}<b>$${esc(a[1])}</b></span>`).join("")}</div>`:""}</section>`).join("")+`<p class="note">Los tamaños del Ceviche Caribe y las opciones de la Cazuela de mariscos van según la carta del restaurante.</p>`;
+$("menu").innerHTML=all.map(c=>`<section class="cat" id="${c.id}"><h3>${esc(c.t)}<small>${c.items.length} ${c.items.length===1?"opción":"opciones"}</small></h3><div class="grid">${c.items.map(card).join("")}</div>${c.adds?`<div class="adds">${c.adds.map(a=>`<span>${esc(a[0])}<b>$${esc(a[1])}</b></span>`).join("")}</div>`:""}</section>`).join("")+`<p class="note">Las opciones de la Cazuela de mariscos van según la carta del restaurante.</p>`;
 const tabs=$("tabs");
 tabs.innerHTML=all.map(c=>`<a class="tab" href="#${c.id}" data-id="${c.id}">${esc(c.t)}<i>${c.items.length}</i></a>`).join("");
 const tl=[...tabs.querySelectorAll("a")];
