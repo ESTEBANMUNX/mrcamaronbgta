@@ -79,3 +79,15 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
 - Revisión con ui-ux-pro-max (dic 2026): se quitó el desplazamiento horizontal en PC (`html{overflow-x:clip}`),
   zonas de toque de 44 px en pantallas táctiles, y aparición suave al hacer scroll (`.rv`/`.vis`, 380 ms, 14 px,
   clase `js` en `<html>`; sin JS o con "reducir movimiento" todo se ve sin animar).
+
+## Pedidos a domicilio (dic 2026)
+- Se pide desde la carta: cada precio es un botón **+** (`button.pr` con `data-add`); las adiciones también.
+  En favoritos: "Agregar +" si el plato tiene un solo precio, "Elegir tamaño" (lleva a la carta) si tiene varios.
+- Botón flotante "Tu pedido" (`#cartbtn`) abre el `<dialog id="cart">`: cantidades, subtotal y formulario
+  (domicilio o recoger, nombre, celular, dirección y barrio, pago, notas).
+- Al enviar se abre WhatsApp (`wa.me/573112623883`) con el pedido escrito; no hay servidor ni base de datos.
+  El valor del domicilio se confirma por el chat.
+- Pagos: Efectivo, Transferencia y **Datáfono (+10%)**: el recargo se muestra en el formulario y va en el mensaje
+  (Subtotal, Recargo, Total). Constantes `DAT`, `PAGOS` y `fee()` en el JS.
+- El carrito y los datos del cliente se guardan en el navegador (`localStorage` "mrc-pedido" y "mrc-datos").
+- Fuera del horario 10–21 (hora de Bogotá) avisa que el pedido se atiende al abrir.

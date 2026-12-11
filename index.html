@@ -168,6 +168,7 @@ button.pr:active{transform:scale(.96)}
 .qty button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--white);font:700 20px/1 var(--ui);cursor:pointer}
 .qty output{min-width:28px;text-align:center;font-weight:700}
 .sum{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.fee{margin:10px 0 0;color:var(--blush)}
 .sum b{font:400 34px/1 var(--disp);color:var(--coral);letter-spacing:.03em}
 .hint{margin:0 0 8px;color:#d9e4f2;font-size:14px;line-height:1.5}
 .empty{padding:28px 0;text-align:center;color:#d9e4f2}
@@ -182,7 +183,7 @@ button.pr:active{transform:scale(.96)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;min-height:0;cursor:pointer}
-.seg span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:15px;border:1px solid rgba(255,255,255,.3);font:500 14px/1 var(--ui);text-transform:uppercase;letter-spacing:.02em;color:var(--white)}
+.cf .seg span{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:10px 16px;border-radius:15px;border:1px solid rgba(255,255,255,.3);font:500 14px/1 var(--ui);text-transform:uppercase;letter-spacing:.02em;color:var(--white)}
 .seg input:checked+span{background:var(--coral);border-color:var(--coral);color:var(--abyss)}
 .seg input:focus-visible+span{outline:2px solid var(--blush);outline-offset:2px}
 .err{color:#ffb4b6;font-size:13px;margin:4px 0 0}
@@ -475,11 +476,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(
 const openNow=()=>{const h=+new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",hour:"numeric",hourCycle:"h23"}).format(new Date());return h>=10&&h<21};
 const v=k=>esc(info[k]||"");
 const seg=(name,opts,cur)=>`<div class="seg">${opts.map(o=>`<label><input type="radio" name="${name}" value="${esc(o)}"${o===cur?" checked":""}><span>${esc(o)}</span></label>`).join("")}</div>`;
+const DAT="Datáfono (+10%)",PAGOS=["Efectivo","Transferencia",DAT],fee=()=>Math.round(total()*.1);
+const feeTxt=()=>`Con datáfono se cobra un 10% adicional: recargo ${cop(fee())}, total ${cop(total()+fee())}.`;
 const render=()=>{
  if(done){body.innerHTML=`<div class="done"><h3>¡Pedido listo!</h3><p class="hint">Se abrió WhatsApp con tu pedido. Solo falta darle <b>enviar</b> en el chat; ahí te confirmamos el valor del domicilio y el tiempo de entrega.</p><p><a class="btn fill send" href="${done}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo ›</a></p><button type="button" class="btn ghost send" id="cartnew">Hacer otro pedido</button></div>`;
   $("cartnew").onclick=()=>{done=null;cart=[];sync();dlg.close()};return}
  if(!cart.length){body.innerHTML=`<div class="empty"><p>Tu pedido está vacío.</p><p class="hint">Toca el precio de cualquier plato en la carta para agregarlo.</p><a class="btn fill" href="#carta" id="cartgo">Ver la carta ›</a></div>`;$("cartgo").onclick=()=>dlg.close();return}
- const ent=info.ent||"Domicilio",pago=info.pago||"Efectivo";
+ const ent=info.ent||"Domicilio",pago=PAGOS.includes(info.pago)?info.pago:"Efectivo";
  body.innerHTML=`<ul class="lines">${cart.map((l,i)=>`<li><div class="nm">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:""}</div><div class="lp">${cop(l.p*l.q)}</div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Quitar uno de ${esc(l.n)}">−</button><output aria-label="Cantidad">${l.q}</output><button type="button" data-q="${i}" data-d="1" aria-label="Agregar otro ${esc(l.n)}">+</button></div><div></div></li>`).join("")}</ul>
  <div class="sum"><span>Subtotal</span><b>${cop(total())}</b></div>
  <p class="hint">El valor del domicilio se confirma por WhatsApp según tu barrio.</p>
@@ -491,13 +494,14 @@ const render=()=>{
   <div class="dom" ${ent==="Domicilio"?"":"hidden"}><div class="two"><label><span>Dirección</span><input name="dir" autocomplete="street-address" value="${v("dir")}" placeholder="Cra 80 # 24 - 15"></label>
   <label><span>Barrio</span><input name="bar" value="${v("bar")}" placeholder="Modelia"></label></div>
   <label style="display:block;margin-top:14px"><span>Indicaciones de entrega (opcional)</span><input name="ind" value="${v("ind")}" placeholder="Torre, apartamento, punto de referencia"></label></div>
-  <fieldset><legend>Forma de pago</legend>${seg("pago",["Efectivo","Transferencia","Tarjeta (datáfono)"],pago)}</fieldset>
+  <fieldset><legend>Forma de pago</legend>${seg("pago",PAGOS,pago)}</fieldset>
+  <p class="hint fee" ${pago===DAT?"":"hidden"}>${feeTxt()}</p>
   <label class="cash" ${pago==="Efectivo"?"":"hidden"}><span>¿Con cuánto pagas? (opcional, para llevarte el cambio)</span><input name="con" inputmode="numeric" value="${v("con")}" placeholder="$100.000"></label>
   <label><span>Notas del pedido (opcional)</span><textarea name="not" placeholder="Sin cebolla, salsa aparte…">${v("not")}</textarea></label>
   <button class="btn fill send" type="submit">Enviar pedido por WhatsApp ›</button>
  </form>`;
  const f=$("cartform");
- f.addEventListener("input",()=>{const d=new FormData(f);info={...info,...Object.fromEntries(d)};keep(INFO,{...info,not:""});f.querySelector(".dom").hidden=d.get("ent")!=="Domicilio";f.querySelector(".cash").hidden=d.get("pago")!=="Efectivo"});
+ f.addEventListener("input",()=>{const d=new FormData(f);info={...info,...Object.fromEntries(d)};keep(INFO,{...info,not:""});f.querySelector(".dom").hidden=d.get("ent")!=="Domicilio";f.querySelector(".cash").hidden=d.get("pago")!=="Efectivo";f.querySelector(".fee").hidden=d.get("pago")!==DAT});
  f.addEventListener("submit",send);
 };
 const err=(inp,m)=>{inp.setAttribute("aria-invalid","true");const p=document.createElement("p");p.className="err";p.textContent=m;inp.after(p)};
@@ -512,7 +516,7 @@ const send=e=>{
  const t=s=>String(s||"").trim();
  const msg=["¡Hola Mr. Camarón! Quiero hacer un pedido 🦐","","*Pedido*",
   ...cart.map(l=>`• ${l.q} × ${l.n}${l.s?` (${l.s})`:""} — ${cop(l.p*l.q)}`),
-  "",`*Subtotal:* ${cop(total())}${d.ent==="Domicilio"?" + domicilio":""}`,
+  "",...(d.pago===DAT?[`*Subtotal:* ${cop(total())}`,`*Recargo datáfono (10%):* ${cop(fee())}`,`*Total:* ${cop(total()+fee())}${d.ent==="Domicilio"?" + domicilio":""}`]:[`*Subtotal:* ${cop(total())}${d.ent==="Domicilio"?" + domicilio":""}`]),
   `*Entrega:* ${d.ent}`,`*Nombre:* ${t(d.nom)}`,`*Celular:* ${t(d.cel)}`,
   ...(d.ent==="Domicilio"?[`*Dirección:* ${t(d.dir)}, barrio ${t(d.bar)}`,...(t(d.ind)?[`*Indicaciones:* ${t(d.ind)}`]:[])]:[]),
   `*Pago:* ${d.pago}${d.pago==="Efectivo"&&t(d.con)?` (pago con ${t(d.con)})`:""}`,
