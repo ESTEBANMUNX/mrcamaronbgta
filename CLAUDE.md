@@ -18,7 +18,7 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
 ## Tecnología
 - Sitio estático: un solo `index.html` con CSS y JS dentro. Sin build, sin npm, sin dependencias.
 - Fuentes propias en `fonts/` (Anton para títulos, Inter variable para texto), precargadas.
-- Imágenes WebP en `img/`: `h-*.webp` (fotos flotantes del inicio), `f-*.webp` (favoritos, 640×800),
+- Imágenes WebP en `img/`: `h-ceviche-hoy.webp`, `h-sorbo.webp`, `h-papas.webp` (piezas de Instagram flotando en el inicio, esquinas redondeadas, formato vertical; clases `.p1/.p2/.p3`), `f-*.webp` (favoritos, 640×800),
   `g/00–19.webp` (galería, 880×1100; `g/02` = fachada, también en "Visítanos"), `logo-round.webp`, `og.jpg`.
 - `vercel.json`: cabeceras de seguridad (CSP solo `self`), caché de imágenes 7 días y fuentes 1 año,
   y la redirección `/resena`.

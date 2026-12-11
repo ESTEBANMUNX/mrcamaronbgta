@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Mr. Camarón","servesCuisine":["Comida de mar","Ceviche","Mariscos"],"priceRange":"$$","telephone":"+57 311 262 3883","address":{"@type":"PostalAddress","streetAddress":"Cra 82 # 23 B - 07","addressLocality":"Bogotá","addressRegion":"Bogotá D.C.","addressCountry":"CO"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"21:00"}],"sameAs":["https://www.instagram.com/mrcamaron_bogota/"]}</script>
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/h-shrimp.webp" as="image" fetchpriority="high">
+<link rel="preload" href="img/h-ceviche-hoy.webp" as="image" fetchpriority="high">
 <style>
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter.woff2) format('woff2')}
@@ -79,8 +79,11 @@ a{color:inherit}
 .motion{position:fixed;left:16px;bottom:16px;z-index:25;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .ph{transition:translate 600ms var(--ease-out)}
 .scene.live .ph{transition:none}
-.ph{position:absolute;width:var(--s);aspect-ratio:1;transform:translateZ(var(--z));animation:bob var(--t) var(--ease-io) var(--d) infinite alternate}
-.ph img{width:100%;height:100%;object-fit:cover;border-radius:var(--blob)}
+.ph{position:absolute;width:var(--s);aspect-ratio:var(--ar,4/5);transform:translateZ(var(--z));animation:bob var(--t) var(--ease-io) var(--d) infinite alternate}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:clamp(18px,2.2vw,30px);border:1px solid var(--black);box-shadow:0 30px 50px -24px rgba(0,0,0,.65)}
+.p1{--s:clamp(140px,14.5vw,230px);--ar:9/16;left:3.5%;bottom:5%}
+.p2{--s:clamp(120px,12.5vw,200px);right:3%;top:3%}
+.p3{--s:clamp(140px,16vw,250px);right:5%;bottom:5%}
 @keyframes bob{from{transform:translateZ(var(--z)) rotateX(6deg) rotateY(-10deg) translateY(0)}to{transform:translateZ(var(--z)) rotateX(-6deg) rotateY(10deg) translateY(-14px)}}
 .hero .copy{position:relative;z-index:2;max-width:100%}
 .eye{font:500 16px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin:0 0 18px}
@@ -158,7 +161,8 @@ footer .logo{font-size:24px;padding:10px 0}
 @media(max-width:900px){.links{display:none}.visit{grid-template-columns:minmax(0,1fr)}.store{width:min(100%,360px);order:-1}}
 @media(max-width:700px){
 .hero{padding:40px 0 56px;min-height:auto;display:block}
-.scene{position:relative;inset:auto;height:300px;margin:0 auto 8px;max-width:420px}
+.scene{position:relative;inset:auto;width:100%;height:330px;margin:0 auto 8px;max-width:420px}
+.p1{--s:30%;left:5%;top:2%}.p2{--s:36%;right:5%;top:0}.p3{--s:34%;right:auto;left:35%;bottom:0}
 .disp{font-size:clamp(56px,17vw,96px)}
 .eye{font-size:14px}
 }
@@ -189,10 +193,9 @@ footer .logo{font-size:24px;padding:10px 0}
 <main id="contenido">
 <section class="hero" id="inicio">
   <div class="scene" id="scene" aria-hidden="true">
-    <div class="ph" style="--s:clamp(140px,19vw,270px);left:4%;top:10%;--z:60px;--t:7s;--d:-1s;--blob:62% 38% 55% 45% / 48% 58% 42% 52%"><img src="img/h-shrimp.webp" alt="" width="700" height="661" fetchpriority="high"></div>
-    <div class="ph" style="--s:clamp(120px,16vw,230px);right:5%;top:6%;--z:20px;--t:8s;--d:-3s;--blob:45% 55% 40% 60% / 60% 42% 58% 40%"><img src="img/h-cocktail.webp" alt="" width="640" height="630" fetchpriority="high"></div>
-    <div class="ph" style="--s:clamp(130px,17vw,250px);left:8%;bottom:6%;--z:0px;--t:9s;--d:-5s;--blob:52% 48% 63% 37% / 41% 55% 45% 59%"><img src="img/h-ceviche.webp" alt="" width="565" height="540" fetchpriority="high"></div>
-    <div class="ph" style="--s:clamp(140px,18vw,260px);right:7%;bottom:8%;--z:80px;--t:7.5s;--d:-2s;--blob:38% 62% 46% 54% / 55% 45% 55% 45%"><img src="img/h-cazuela.webp" alt="" width="640" height="612" fetchpriority="high"></div>
+    <div class="ph p1" style="--z:60px;--t:7s;--d:-1s"><img src="img/h-ceviche-hoy.webp" alt="¿Antojado de un ceviche hoy? Ceviche en copa frente al restaurante" width="540" height="960" fetchpriority="high"></div>
+    <div class="ph p2" style="--z:20px;--t:8s;--d:-3s"><img src="img/h-sorbo.webp" alt="Sabores del mar en cada sorbo: cócteles de la casa" width="600" height="750" fetchpriority="high"></div>
+    <div class="ph p3" style="--z:80px;--t:7.5s;--d:-2s"><img src="img/h-papas.webp" alt="Clienta disfrutando un plato con papas a la francesa" width="600" height="750" fetchpriority="high"></div>
   </div>
   <div class="copy wrap">
     <p class="eye in">◂ Comida de mar en Modelia ▸</p>
@@ -342,7 +345,7 @@ if(!calm&&(!fine||navigator.maxTouchPoints>0)){
 const hero=document.querySelector(".hero"),cards=[...rail.querySelectorAll(".prod")];
 const gyro={x:0,y:0},now={x:0,y:0};let base=null,raf=0,heroTouch=null,cardTouch=null;
 const clamp=v=>Math.max(-1,Math.min(1,v));
-const phs=[...scene.querySelectorAll(".ph")],depth=[34,20,14,42];
+const phs=[...scene.querySelectorAll(".ph")],depth=[34,20,42];
 const tiltScene=(x,y)=>{scene.style.transform=`rotateY(${(x*30).toFixed(2)}deg) rotateX(${(-y*22).toFixed(2)}deg)`;phs.forEach((ph,i)=>{ph.style.translate=`${(x*depth[i]*2).toFixed(1)}px ${(y*depth[i]*1.4).toFixed(1)}px`})};
 const tiltCard=(c,x,y,z)=>{c.style.transform=`rotateY(${(x*24).toFixed(1)}deg) rotateX(${(-y*18).toFixed(1)}deg) translateZ(${z}px)`};
 const loop=()=>{raf=0;now.x+=(gyro.x-now.x)*.14;now.y+=(gyro.y-now.y)*.14;
