@@ -131,68 +131,8 @@ a{color:inherit}
 .pr{font:400 24px/1 var(--disp);letter-spacing:.03em;color:var(--coral);white-space:nowrap}
 .pr small{font:500 12px/1 var(--ui);color:var(--blush);margin-right:6px;letter-spacing:.02em}
 .adds{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-
-/* Pedidos a domicilio */
-button.pr{background:none;border:1px solid transparent;border-radius:12px;padding:6px 8px;margin:-6px -8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;transition:background-color 150ms ease,border-color 150ms ease,transform 120ms ease}
-button.pr::after{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--coral);color:var(--abyss);font:700 16px/1 var(--ui)}
-@media(hover:hover){button.pr:hover{background:rgba(255,90,95,.12);border-color:rgba(255,90,95,.45)}}
-button.pr:active{transform:scale(.96)}
-.adds button{background:none;border:1px solid var(--blush);color:var(--blush);border-radius:15px;padding:10px 16px;min-height:44px;font:500 14px/1 var(--ui);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background-color 150ms ease,transform 120ms ease}
-.adds button::after{content:" +";color:var(--coral);font-weight:700}
-@media(hover:hover){.adds button:hover{background:rgba(255,199,198,.12)}}
-.adds button:active{transform:scale(.96)}
+.adds span{border:1px solid var(--blush);color:var(--blush);border-radius:15px;padding:10px 16px;font:500 14px/1 var(--ui);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 .adds b{color:var(--white);margin-left:6px}
-.howto{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--white);font-size:15px;background:rgba(255,90,95,.14);border:1px solid rgba(255,90,95,.5);border-radius:999px;padding:8px 16px}
-.howto i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--coral);color:var(--abyss);font-weight:700}
-.cartbtn{position:fixed;right:16px;bottom:16px;z-index:26;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.45);translate:0 0;transition:translate 300ms var(--ease-out),opacity 300ms var(--ease-out)}
-.cartbtn[hidden]{display:flex;translate:0 120px;opacity:0;pointer-events:none}
-.cartbtn .n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--abyss);color:var(--white);font-size:13px}
-.cartbtn.bump{animation:bump 360ms var(--ease-out)}
-@keyframes bump{40%{transform:scale(1.08)}}
-.toast{position:fixed;left:50%;bottom:84px;z-index:27;translate:-50% 0;background:var(--white);color:var(--abyss);border:1px solid var(--black);border-radius:15px;padding:12px 18px;font:600 15px/1.3 var(--ui);box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity 200ms ease,translate 200ms var(--ease-out);pointer-events:none;max-width:calc(100vw - 32px)}
-.toast.on{opacity:1;translate:-50% -6px}
-#cart{width:min(560px,100vw);max-width:100vw;max-height:min(92svh,900px);margin:auto auto 0;padding:0;border:1px solid var(--black);border-radius:24px 24px 0 0;background:var(--stage);color:var(--white);overflow:auto;overscroll-behavior:contain}
-@media(min-width:700px){#cart{margin:auto;border-radius:24px}}
-#cart[open]{animation:sheet 320ms var(--ease-out)}
-@keyframes sheet{from{translate:0 40px;opacity:0}}
-#cart::backdrop{background:rgba(2,10,24,.72)}
-.ch{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:var(--stage);border-bottom:1px solid rgba(255,255,255,.08)}
-.ch h2{margin:0;font:400 34px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;color:var(--coral)}
-.cb{padding:8px 20px 24px}
-.lines{list-style:none;margin:0;padding:0}
-.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.lines .nm{font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:15px}
-.lines .nm small{display:block;font-weight:500;text-transform:none;color:var(--blush);font-size:13px;margin-top:2px}
-.lines .lp{font:400 22px/1 var(--disp);letter-spacing:.03em;color:var(--coral);text-align:right}
-.qty{display:flex;align-items:center;gap:6px}
-.qty button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:none;color:var(--white);font:700 20px/1 var(--ui);cursor:pointer}
-.qty output{min-width:28px;text-align:center;font-weight:700}
-.sum{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
-.fee{margin:10px 0 0;color:var(--blush)}
-.sum b{font:400 34px/1 var(--disp);color:var(--coral);letter-spacing:.03em}
-.hint{margin:0 0 8px;color:#d9e4f2;font-size:14px;line-height:1.5}
-.empty{padding:28px 0;text-align:center;color:#d9e4f2}
-.cf{display:grid;gap:14px;margin-top:18px}
-.cf fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
-.cf legend,.cf label>span{font:600 14px/1.3 var(--ui);color:var(--blush);letter-spacing:.02em;margin-bottom:6px;display:block;padding:0}
-.cf input,.cf textarea{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid #2b4b7a;background:#071d3d;color:var(--white);font:400 16px/1.4 var(--ui)}
-.cf textarea{min-height:76px;resize:vertical}
-.cf input:focus-visible,.cf textarea:focus-visible{outline:2px solid var(--blush);outline-offset:1px;border-color:var(--blush)}
-.cf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:480px){.cf .two{grid-template-columns:1fr}}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg label{position:relative}
-.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;min-height:0;cursor:pointer}
-.cf .seg span{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:10px 16px;border-radius:15px;border:1px solid rgba(255,255,255,.3);font:500 14px/1 var(--ui);text-transform:uppercase;letter-spacing:.02em;color:var(--white)}
-.seg input:checked+span{background:var(--coral);border-color:var(--coral);color:var(--abyss)}
-.seg input:focus-visible+span{outline:2px solid var(--blush);outline-offset:2px}
-.err{color:#ffb4b6;font-size:13px;margin:4px 0 0}
-.cf [aria-invalid="true"]{border-color:#ff8a8d}
-.closed{background:rgba(255,199,198,.12);border:1px solid rgba(255,199,198,.4);border-radius:12px;padding:10px 14px;color:var(--blush);font-size:14px;margin:12px 0 0}
-.send{width:100%;justify-content:center;min-height:52px;font-size:15px;margin-top:6px}
-.done{text-align:center;padding:24px 0}
-.done h3{font:400 40px/1 var(--disp);text-transform:uppercase;color:var(--coral);margin:0 0 10px;letter-spacing:.03em}
-@media(prefers-reduced-motion:reduce){.cartbtn,.toast{transition:none}.cartbtn.bump,#cart[open]{animation:none}}
 /* Galería 3D */
 .flow{display:grid;grid-auto-flow:column;grid-auto-columns:min(64vw,340px);gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px calc(50% - min(32vw,170px)) 40px;perspective:1000px;scrollbar-width:none}
 .flow button{scroll-snap-align:center;border:0;padding:0;background:none;cursor:zoom-in;transform-style:preserve-3d}
@@ -272,7 +212,7 @@ footer .logo{font-size:24px;padding:10px 0}
 </section>
 
 <section class="sec" id="carta" style="padding-bottom:0">
-  <div class="wrap open"><p class="eye">◂ <span id="nAll">42</span> platos y bebidas ▸</p><h2 class="h2">La carta</h2><p class="sub">Precios en pesos colombianos (COP).</p><p class="howto"><i aria-hidden="true">+</i>Toca un precio para agregarlo a tu pedido a domicilio</p></div>
+  <div class="wrap open"><p class="eye">◂ <span id="nAll">42</span> platos y bebidas ▸</p><h2 class="h2">La carta</h2><p class="sub">Precios en pesos colombianos (COP).</p></div>
 </section>
 <div class="carta">
 <nav class="tabs" aria-label="Categorías de la carta"><div class="wrap" id="tabs"></div></nav>
@@ -308,12 +248,6 @@ footer .logo{font-size:24px;padding:10px 0}
 </main>
 <footer><div class="wrap"><a class="logo" href="#inicio">MR. CAMARÓN</a><span>Cra 82 # 23 B – 07, Modelia, Bogotá · Lunes a domingo, 10:00 a. m. – 9:00 p. m. · WhatsApp 311 262 3883</span></div></footer>
 
-<button type="button" class="btn fill cartbtn" id="cartbtn" hidden aria-haspopup="dialog">Tu pedido <span class="n" id="cartn">0</span><span id="cartt"></span></button>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="cart" aria-labelledby="cartttl">
-  <div class="ch"><h2 id="cartttl">Tu pedido</h2><button type="button" class="btn ghost rnd" id="cartx" aria-label="Cerrar">✕</button></div>
-  <div class="cb" id="cartbody"></div>
-</dialog>
 <dialog id="lb" aria-label="Foto ampliada"><img id="lbi" src="img/g/00.webp" alt="Mesa con ceviche, cazuela y jugos" loading="lazy" decoding="async" width="880" height="1100"><div class="lbbar"><button class="btn ghost rnd" id="lp" aria-label="Anterior">‹</button><button class="btn fill" id="lc">Cerrar</button><button class="btn ghost rnd" id="ln" aria-label="Siguiente">›</button></div></dialog>
 
 <script>
@@ -401,9 +335,7 @@ const scene=$("scene");
 if(fine&&!calm){addEventListener("pointermove",e=>{if(scrollY>innerHeight)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;scene.style.transform=`rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg)`},{passive:true})}
 /* Favoritos */
 const wa=n=>"https://wa.me/573112623883?text="+encodeURIComponent("Hola Mr. Camarón, quiero pedir: "+n);
-const favItem=n=>[...food,...drinks].flatMap(c=>c.items).find(d=>(d[1]?d[0]+" "+d[1]:d[0]).toLowerCase()===n.toLowerCase());
-const favBtn=f=>{const it=favItem(f[0]);return it&&it[3].length===1&&!Array.isArray(it[3][0])?`<button type="button" class="btn ghost" data-add data-n="${esc(it[1]?it[0]+" "+it[1]:it[0])}" data-s="" data-p="${esc(it[3][0])}">Agregar +</button>`:`<a class="btn ghost" href="#${f[3]}">Elegir tamaño</a>`};
-$("rail").innerHTML=favs.map(f=>`<article class="prod"><img src="img/${f[1]}.webp" alt="${esc(f[0])}" loading="lazy" decoding="async" width="640" height="800"><div class="b"><h3>${esc(f[0])}</h3><span class="p">${esc(f[2])}</span><div class="row"><a class="btn fill" href="#${f[3]}">Ver en la carta <span aria-hidden="true">›</span></a>${favBtn(f)}</div></div></article>`).join("");
+$("rail").innerHTML=favs.map(f=>`<article class="prod"><img src="img/${f[1]}.webp" alt="${esc(f[0])}" loading="lazy" decoding="async" width="640" height="800"><div class="b"><h3>${esc(f[0])}</h3><span class="p">${esc(f[2])}</span><div class="row"><a class="btn fill" href="#${f[3]}">Ver en la carta <span aria-hidden="true">›</span></a><a class="btn ghost" href="${wa(f[0])}" target="_blank" rel="noopener">Pedir</a></div></div></article>`).join("");
 const rail=$("rail");const step=el=>el.firstElementChild?el.firstElementChild.getBoundingClientRect().width+16:300;
 $("rp").onclick=()=>rail.scrollBy({left:-step(rail),behavior:calm?"auto":"smooth"});
 $("rn").onclick=()=>rail.scrollBy({left:step(rail),behavior:calm?"auto":"smooth"});
@@ -456,82 +388,9 @@ rail.addEventListener("touchend",cardEnd,{passive:true});rail.addEventListener("
 /* Carta */
 const all=[...food,...drinks];
 $("nAll").textContent=all.reduce((n,c)=>n+c.items.length,0);
-const pr=n=>p=>Array.isArray(p)?`<button type="button" class="pr" data-add data-n="${esc(n)}" data-s="${esc(p[0])}" data-p="${esc(p[1])}" aria-label="Agregar ${esc(n)} ${esc(p[0])}, $${esc(p[1])}"><small>${esc(p[0])}</small>$${esc(p[1])}</button>`:`<button type="button" class="pr" data-add data-n="${esc(n)}" data-s="" data-p="${esc(p)}" aria-label="Agregar ${esc(n)}, $${esc(p)}">$${esc(p)}</button>`;
-const card=d=>`<article class="card"><h4>${esc(d[0])}${d[1]?` <em>${esc(d[1])}</em>`:""}</h4><div class="prices">${d[3].map(pr(d[1]?d[0]+" "+d[1]:d[0])).join("")}</div><p>${esc(d[2])}</p></article>`;
-$("menu").innerHTML=all.map(c=>`<section class="cat" id="${c.id}"><h3>${esc(c.t)}<small>${c.items.length} ${c.items.length===1?"opción":"opciones"}</small></h3><div class="grid">${c.items.map(card).join("")}</div>${c.adds?`<div class="adds">${c.adds.map(a=>`<button type="button" data-add data-n="${esc(a[0])}" data-s="Adición" data-p="${esc(a[1])}" aria-label="Agregar adición ${esc(a[0])}, $${esc(a[1])}">${esc(a[0])}<b>$${esc(a[1])}</b></button>`).join("")}</div>`:""}</section>`).join("");
-
-/* Pedidos a domicilio: el carrito arma el mensaje y lo abre en WhatsApp */
-{
-const KEY="mrc-pedido",INFO="mrc-datos",TEL="573112623883";
-const num=v=>+String(v).replace(/\D/g,"")||0,cop=n=>"$"+n.toLocaleString("es-CO");
-const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let cart=(load(KEY)||[]).filter(l=>l&&l.n&&l.q>0),info=load(INFO)||{},done=null;
-const btn=$("cartbtn"),dlg=$("cart"),body=$("cartbody"),toast=$("toast");
-const count=()=>cart.reduce((a,l)=>a+l.q,0),total=()=>cart.reduce((a,l)=>a+l.q*l.p,0);
-const sync=()=>{const n=count();btn.hidden=!n;btn.inert=!n;$("cartn").textContent=n;$("cartt").textContent=cop(total());keep(KEY,cart)};
-let tt;const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1900)};
-const add=(n,sz,pr)=>{const l=cart.find(x=>x.n===n&&x.s===sz);if(l)l.q++;else cart.push({n,s:sz,p:num(pr),q:1});sync();btn.classList.remove("bump");void btn.offsetWidth;btn.classList.add("bump");say("Agregado: "+n+(sz?" · "+sz:""))};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;e.preventDefault();add(b.dataset.n,b.dataset.s,b.dataset.p)});
-const openNow=()=>{const h=+new Intl.DateTimeFormat("en-US",{timeZone:"America/Bogota",hour:"numeric",hourCycle:"h23"}).format(new Date());return h>=10&&h<21};
-const v=k=>esc(info[k]||"");
-const seg=(name,opts,cur)=>`<div class="seg">${opts.map(o=>`<label><input type="radio" name="${name}" value="${esc(o)}"${o===cur?" checked":""}><span>${esc(o)}</span></label>`).join("")}</div>`;
-const DAT="Datáfono (+10%)",PAGOS=["Efectivo","Transferencia",DAT],fee=()=>Math.round(total()*.1);
-const feeTxt=()=>`Con datáfono se cobra un 10% adicional: recargo ${cop(fee())}, total ${cop(total()+fee())}.`;
-const render=()=>{
- if(done){body.innerHTML=`<div class="done"><h3>¡Pedido listo!</h3><p class="hint">Se abrió WhatsApp con tu pedido. Solo falta darle <b>enviar</b> en el chat; ahí te confirmamos el valor del domicilio y el tiempo de entrega.</p><p><a class="btn fill send" href="${done}" target="_blank" rel="noopener">Abrir WhatsApp de nuevo ›</a></p><button type="button" class="btn ghost send" id="cartnew">Hacer otro pedido</button></div>`;
-  $("cartnew").onclick=()=>{done=null;cart=[];sync();dlg.close()};return}
- if(!cart.length){body.innerHTML=`<div class="empty"><p>Tu pedido está vacío.</p><p class="hint">Toca el precio de cualquier plato en la carta para agregarlo.</p><a class="btn fill" href="#carta" id="cartgo">Ver la carta ›</a></div>`;$("cartgo").onclick=()=>dlg.close();return}
- const ent=info.ent||"Domicilio",pago=PAGOS.includes(info.pago)?info.pago:"Efectivo";
- body.innerHTML=`<ul class="lines">${cart.map((l,i)=>`<li><div class="nm">${esc(l.n)}${l.s?`<small>${esc(l.s)}</small>`:""}</div><div class="lp">${cop(l.p*l.q)}</div><div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Quitar uno de ${esc(l.n)}">−</button><output aria-label="Cantidad">${l.q}</output><button type="button" data-q="${i}" data-d="1" aria-label="Agregar otro ${esc(l.n)}">+</button></div><div></div></li>`).join("")}</ul>
- <div class="sum"><span>Subtotal</span><b>${cop(total())}</b></div>
- <p class="hint">El valor del domicilio se confirma por WhatsApp según tu barrio.</p>
- ${openNow()?"":`<p class="closed">Ahora estamos cerrados (abrimos todos los días de 10:00 a. m. a 9:00 p. m.). Puedes enviar tu pedido y lo atendemos apenas abramos.</p>`}
- <form class="cf" id="cartform" novalidate>
-  <fieldset><legend>¿Cómo lo quieres?</legend>${seg("ent",["Domicilio","Recoger en el local"],ent)}</fieldset>
-  <div class="two"><label><span>Nombre</span><input name="nom" autocomplete="name" required value="${v("nom")}"></label>
-  <label><span>Celular</span><input name="cel" type="tel" inputmode="tel" autocomplete="tel" required value="${v("cel")}" placeholder="300 123 4567"></label></div>
-  <div class="dom" ${ent==="Domicilio"?"":"hidden"}><div class="two"><label><span>Dirección</span><input name="dir" autocomplete="street-address" value="${v("dir")}" placeholder="Cra 80 # 24 - 15"></label>
-  <label><span>Barrio</span><input name="bar" value="${v("bar")}" placeholder="Modelia"></label></div>
-  <label style="display:block;margin-top:14px"><span>Indicaciones de entrega (opcional)</span><input name="ind" value="${v("ind")}" placeholder="Torre, apartamento, punto de referencia"></label></div>
-  <fieldset><legend>Forma de pago</legend>${seg("pago",PAGOS,pago)}</fieldset>
-  <p class="hint fee" ${pago===DAT?"":"hidden"}>${feeTxt()}</p>
-  <label class="cash" ${pago==="Efectivo"?"":"hidden"}><span>¿Con cuánto pagas? (opcional, para llevarte el cambio)</span><input name="con" inputmode="numeric" value="${v("con")}" placeholder="$100.000"></label>
-  <label><span>Notas del pedido (opcional)</span><textarea name="not" placeholder="Sin cebolla, salsa aparte…">${v("not")}</textarea></label>
-  <button class="btn fill send" type="submit">Enviar pedido por WhatsApp ›</button>
- </form>`;
- const f=$("cartform");
- f.addEventListener("input",()=>{const d=new FormData(f);info={...info,...Object.fromEntries(d)};keep(INFO,{...info,not:""});f.querySelector(".dom").hidden=d.get("ent")!=="Domicilio";f.querySelector(".cash").hidden=d.get("pago")!=="Efectivo";f.querySelector(".fee").hidden=d.get("pago")!==DAT});
- f.addEventListener("submit",send);
-};
-const err=(inp,m)=>{inp.setAttribute("aria-invalid","true");const p=document.createElement("p");p.className="err";p.textContent=m;inp.after(p)};
-const send=e=>{
- e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
- f.querySelectorAll(".err").forEach(x=>x.remove());f.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));
- const bad=[];const need=(k,m)=>{const i=f.elements[k];if(!String(d[k]||"").trim()){err(i,m);bad.push(i)}};
- need("nom","Escribe tu nombre.");
- if(num(d.cel).toString().length<7){err(f.elements.cel,"Escribe un celular válido.");bad.push(f.elements.cel)}
- if(d.ent==="Domicilio"){need("dir","Escribe la dirección de entrega.");need("bar","Escribe tu barrio.")}
- if(bad.length){bad[0].focus();return}
- const t=s=>String(s||"").trim();
- const msg=["¡Hola Mr. Camarón! Quiero hacer un pedido 🦐","","*Pedido*",
-  ...cart.map(l=>`• ${l.q} × ${l.n}${l.s?` (${l.s})`:""} — ${cop(l.p*l.q)}`),
-  "",...(d.pago===DAT?[`*Subtotal:* ${cop(total())}`,`*Recargo datáfono (10%):* ${cop(fee())}`,`*Total:* ${cop(total()+fee())}${d.ent==="Domicilio"?" + domicilio":""}`]:[`*Subtotal:* ${cop(total())}${d.ent==="Domicilio"?" + domicilio":""}`]),
-  `*Entrega:* ${d.ent}`,`*Nombre:* ${t(d.nom)}`,`*Celular:* ${t(d.cel)}`,
-  ...(d.ent==="Domicilio"?[`*Dirección:* ${t(d.dir)}, barrio ${t(d.bar)}`,...(t(d.ind)?[`*Indicaciones:* ${t(d.ind)}`]:[])]:[]),
-  `*Pago:* ${d.pago}${d.pago==="Efectivo"&&t(d.con)?` (pago con ${t(d.con)})`:""}`,
-  ...(t(d.not)?[`*Notas:* ${t(d.not)}`]:[])].join("\n");
- const url="https://wa.me/"+TEL+"?text="+encodeURIComponent(msg);
- const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove();
- done=url;render();
-};
-body.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const l=cart[+b.dataset.q];l.q+=+b.dataset.d;if(l.q<1)cart.splice(+b.dataset.q,1);sync();render()});
-btn.addEventListener("click",()=>{render();dlg.showModal()});
-$("cartx").addEventListener("click",()=>dlg.close());
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener("close",()=>{if(done){done=null;cart=[];sync()}});
-sync();
-}
+const pr=p=>Array.isArray(p)?`<span class="pr"><small>${esc(p[0])}</small>$${esc(p[1])}</span>`:`<span class="pr">$${esc(p)}</span>`;
+const card=d=>`<article class="card"><h4>${esc(d[0])}${d[1]?` <em>${esc(d[1])}</em>`:""}</h4><div class="prices">${d[3].map(pr).join("")}</div><p>${esc(d[2])}</p></article>`;
+$("menu").innerHTML=all.map(c=>`<section class="cat" id="${c.id}"><h3>${esc(c.t)}<small>${c.items.length} ${c.items.length===1?"opción":"opciones"}</small></h3><div class="grid">${c.items.map(card).join("")}</div>${c.adds?`<div class="adds">${c.adds.map(a=>`<span>${esc(a[0])}<b>$${esc(a[1])}</b></span>`).join("")}</div>`:""}</section>`).join("");
 const tabs=$("tabs");
 tabs.innerHTML=all.map(c=>`<a class="tab" href="#${c.id}" data-id="${c.id}">${esc(c.t)}<i>${c.items.length}</i></a>`).join("");
 const tl=[...tabs.querySelectorAll("a")];
