@@ -19,7 +19,7 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
 - Sitio estático: un solo `index.html` con CSS y JS dentro. Sin build, sin npm, sin dependencias.
 - Fuentes propias en `fonts/` (Anton para títulos, Inter variable para texto), precargadas.
 - Imágenes WebP en `img/`: `h-ceviche-hoy.webp`, `h-sorbo.webp`, `h-papas.webp` (piezas de Instagram flotando en el inicio, esquinas redondeadas, formato vertical; clases `.p1/.p2/.p3`), `f-*.webp` (favoritos, 640×800),
-  `g/00–19.webp` (galería, 880×1100; `g/02` = fachada, también en "Visítanos"), `logo-round.webp`, `og.jpg`.
+  `g/00–19.webp` (galería, 880×1100; `g/02` = fachada, también en "Visítanos"), `logo-round.webp` (original 320 px), `logo-nav.webp` (128 px, el que usa la barra), `og.jpg`.
 - `vercel.json`: cabeceras de seguridad (CSP solo `self`), caché de imágenes 7 días y fuentes 1 año,
   y la redirección `/resena`.
 - `.vercelignore` excluye `qr-resenas/` (archivos para imprimir, no van en la página).
@@ -81,3 +81,14 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
   clase `js` en `<html>`; sin JS o con "reducir movimiento" todo se ve sin animar).
 - Los pedidos a domicilio por WhatsApp desde la página se descartaron (dic 2026: al jefe no le gustó y no es viable).
   Están en el historial de git (commits e7fe602 y a491f5e) si algún día los piden. No volver a proponerlos sin que lo pidan.
+
+## Revisión dic 2026 (skills del zip "skills-para-claude")
+- Se instalaron en `.claude/skills` las 40 skills del zip (Emil Kowalski, performance, core-web-vitals, security-headers,
+  open-graph, twitter-cards, best-practices, fix-layout-shift, mobile-native, playwright-cli, etc.).
+- Resultado: sin errores de consola, sin enlaces rotos, CLS 0, accesibilidad (axe) sin fallas, encabezados de seguridad completos.
+- Cambios: logo de la barra en 128 px; `fetchpriority="high"` solo en las piezas p1 y p3 (p2 normal);
+  las animaciones del inicio y de la foto de "Visítanos" se pausan cuando no se ven (`.hero.off`, `.store.off`);
+  el botón "Activar movimiento" (iPhone) va arriba a la derecha bajo la barra, ya no tapa "Ver la carta";
+  cabecera `Cross-Origin-Opener-Policy: same-origin` en `vercel.json`.
+- `script-src 'unsafe-inline'` se mantiene a propósito: el JS va dentro del HTML y cambiarlo a hashes rompería la página
+  en cada edición. No hay scripts de terceros ni formularios, así que el riesgo es bajo.
