@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../fonts/anton.woff2)}
+@font-face{font-family:Inter;src:url(../../fonts/inter.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{background:#222}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Inter;color:#fff;margin-bottom:20px;
+ background:radial-gradient(120% 70% at 50% 0%,#174a8a 0%,#0c2c57 38%,#061a36 75%)}
+.rays{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 70px,rgba(150,210,255,.06) 70px 110px,transparent 110px 200px);mask:linear-gradient(#000,transparent 65%)}
+.b{position:absolute;border-radius:50%;border:2px solid rgba(190,230,255,.35);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),transparent 45%)}
+.top{position:absolute;left:64px;right:64px;top:56px;display:flex;align-items:center;justify-content:space-between;font:600 26px/1 Inter;letter-spacing:.04em;color:#ffc7c6}
+.top .l{display:flex;align-items:center;gap:16px;font:34px/1 Anton;letter-spacing:.04em;color:#ff5a5f}
+.top img{width:72px;height:72px;border-radius:50%}
+.card{position:absolute;border-radius:44px;overflow:hidden;border:2px solid #000;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+.card img{display:block;width:100%;height:100%;object-fit:cover}
+.big{font-family:Anton;text-transform:uppercase;line-height:.9;letter-spacing:.01em}
+.pill{display:inline-flex;align-items:center;gap:14px;border-radius:999px;font:700 30px/1 Inter;text-transform:uppercase;letter-spacing:.04em;padding:22px 34px}
+.fill{background:#e0303a;color:#fff}.ghost{border:2px solid #fff;color:#fff}
+.num{position:absolute;font:420px/1 Anton;color:transparent;-webkit-text-stroke:3px rgba(255,199,198,.35)}
+.dots{display:none;justify-content:center;gap:12px}
+.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.3)}.dots i.on{background:#ff5a5f;width:42px;border-radius:9px}
+p.d{font:400 31px/1.42 Inter;color:#d9e4f2}
+</style></head><body>
+
+<!-- 1 Portada -->
+<section class="s" id="s1"><div class="rays"></div>
+<div class="b" style="left:70px;top:300px;width:46px;height:46px"></div><div class="b" style="left:960px;top:230px;width:30px;height:30px"></div><div class="b" style="left:120px;top:620px;width:24px;height:24px"></div>
+<div class="top"><div class="l"><img src="../../img/logo-round.webp" alt="">MR. CAMARÓN</div><span>MODELIA · BOGOTÁ</span></div>
+<div class="card" style="left:220px;top:170px;width:640px;height:590px;transform:rotate(-2.5deg)"><img src="../../img/g/16.webp" style="object-position:50% 20%"></div>
+<div style="position:absolute;left:0;right:0;top:800px;text-align:center">
+ <div class="big" style="font-size:150px;color:#ff5a5f">¿Qué pides</div>
+ <div class="big" style="font-size:150px;color:#ff5a5f">primero?</div>
+ <div class="big" style="font-size:56px;color:#ffc7c6;margin-top:14px;letter-spacing:.06em">Top 3 de la casa</div>
+ <div class="pill fill" style="margin-top:34px">Desliza y elige <span style="font-size:36px">→</span></div>
+</div>
+<div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- plantilla plato -->
+<template id="dish"><section class="s"><div class="rays"></div>
+<div class="num" style="right:30px;top:120px">{N}</div>
+<div class="b" style="left:80px;top:250px;width:36px;height:36px"></div><div class="b" style="left:940px;top:860px;width:28px;height:28px"></div>
+<div class="top"><div class="l"><img src="../../img/logo-round.webp" alt="">MR. CAMARÓN</div><span>TOP 3 · {N}</span></div>
+<div class="card" style="left:96px;top:160px;width:512px;height:640px;transform:rotate({R}deg)"><img src="../../img/{IMG}.webp"></div>
+<div style="position:absolute;left:96px;right:80px;top:838px">
+ <div class="big" style="font-size:108px;color:#ff5a5f">{T1} <span style="color:#ffc7c6">{T2}</span></div>
+ <p class="d" style="margin-top:20px;max-width:900px">{D}</p>
+ <div style="display:flex;gap:16px;margin-top:30px;flex-wrap:wrap">{P}</div>
+</div>
+<div class="dots">{DOTS}</div>
+</section></template>
+
+<!-- 5 Cierre -->
+<section class="s" id="s5"><div class="rays"></div>
+<div class="b" style="left:900px;top:300px;width:46px;height:46px"></div><div class="b" style="left:90px;top:560px;width:28px;height:28px"></div>
+<div class="top"><div class="l"><img src="../../img/logo-round.webp" alt="">MR. CAMARÓN</div><span>@MRCAMARON_BOGOTA</span></div>
+<div class="card" style="left:170px;top:170px;width:740px;height:560px;transform:rotate(2deg)"><img src="../../img/g/02.webp" style="object-position:50% 45%"></div>
+<div style="position:absolute;left:0;right:0;top:770px;text-align:center">
+ <div class="big" style="font-size:132px;color:#ff5a5f">El mar llegó</div>
+ <div class="big" style="font-size:64px;color:#ffc7c6;letter-spacing:.05em;margin-top:12px">(a Bogotá)</div>
+ <p class="d" style="margin-top:28px;font-size:34px;color:#fff;font-weight:600">Cra 82 # 23 B - 07 · Barrio Modelia</p>
+ <p class="d" style="font-size:31px">Todos los días · 10:00 a. m. a 9:00 p. m.</p>
+ <div class="pill fill" style="margin-top:30px">Pide al WhatsApp 311 262 3883</div>
+</div>
+<div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+</section>
+
+<script>
+const dishes=[
+ ["01","Cazuela","de mariscos","f-cazuela",-2.5,"Mejillones, calamar, pulpo, camarones y palmitos en salsa con verduras, servida en cazuela caliente. Con arroz con coco o blanco, patacones y aguacate.",[["Mediana","$46.700"],["Grande","$55.000"]]],
+ ["02","Ceviche","Pacífico","f-ceviche",2,"Camarones frescos con cebolla en julianas y cilantro, bañados en nuestra salsa cítrica. Con aguacate o galletas de soda.",[["","$35.300"]]],
+ ["03","Langostinos","apanados","f-langostinos",-2,"4 langostinos marinados en cítricos y especias, con pan rallado crujiente y salsa cremosa.",[["","$34.200"]]]];
+const t=document.getElementById("dish").innerHTML,s5=document.getElementById("s5");
+dishes.forEach((d,i)=>{const dots=[0,1,2,3,4].map(k=>`<i${k===i+1?' class="on"':''}></i>`).join("");
+ const P=d[6].map(([a,b])=>`<span class="pill ${a?'ghost':'fill'}" style="${a?'':'font-size:40px'}">${a?a+' · ':''}${b}</span>`).join("");
+ s5.insertAdjacentHTML("beforebegin",t.replaceAll("{N}",d[0]).replace("{T1}",d[1]).replace("{T2}",d[2]).replace("{IMG}",d[3]).replace("{R}",d[4]).replace("{D}",d[5]).replace("{P}",P).replace("{DOTS}",dots).replace('<section class="s"',`<section class="s" id="s${i+2}"`))});
+</script></body></html>

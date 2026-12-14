@@ -92,3 +92,14 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
   cabecera `Cross-Origin-Opener-Policy: same-origin` en `vercel.json`.
 - `script-src 'unsafe-inline'` se mantiene a propósito: el JS va dentro del HTML y cambiarlo a hashes rompería la página
   en cada edición. No hay scripts de terceros ni formularios, así que el riesgo es bajo.
+
+## Redes sociales y marketing (dic 2026)
+- Skills de marketing instaladas en `.claude/skills` (de `coreyhaines31/marketingskills`, MIT): social, content-strategy,
+  copywriting, copy-editing, marketing-ideas, marketing-psychology, ad-creative, image, influencer-marketing, events,
+  offers, marketing-plan, community-marketing, video. De `anthropics/skills`: canvas-design y theme-factory.
+- `instagram/` guarda las publicaciones (no se publica en la página: está en `.vercelignore`).
+  Cada carpeta trae las imágenes 1080 × 1350 (4:5), `texto.txt` (texto, hashtags, texto alternativo) y `diseno.html` (fuente
+  del diseño; se exporta con Playwright a 1080 × 1350, escala 1).
+- Instagram: máximo 5 hashtags; lo importante en los primeros ~125 caracteres. Usar fotos sin agrandarlas por encima de su
+  tamaño original (las de `img/` miden 640–880 px de ancho), dentro de marcos, para que no se vean borrosas.
+- Primera: `instagram/2026-12-top3/` carrusel "¿Qué pides primero? Top 3 de la casa" (cazuela, ceviche Pacífico, langostinos).
