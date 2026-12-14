@@ -102,4 +102,7 @@ El usuario habla español: responde siempre en español, claro y sin tecnicismos
   del diseño; se exporta con Playwright a 1080 × 1350, escala 1).
 - Instagram: máximo 5 hashtags; lo importante en los primeros ~125 caracteres. Usar fotos sin agrandarlas por encima de su
   tamaño original (las de `img/` miden 640–880 px de ancho), dentro de marcos, para que no se vean borrosas.
+- Reels sin videos: `instagram/2026-12-reel/` anima las fotos en HTML (`diseno.html`, función `render(t)`), se exporta
+  cuadro a cuadro con `exportar.js` (Playwright, 30 fps) y se une con ffmpeg (H.264, 1080 × 1920, audio en silencio).
+  La música se pone en Instagram (derechos de autor). Textos fuera de la zona de botones (abajo ~400 px).
 - Primera: `instagram/2026-12-top3/` carrusel "¿Qué pides primero? Top 3 de la casa" (cazuela, ceviche Pacífico, langostinos).

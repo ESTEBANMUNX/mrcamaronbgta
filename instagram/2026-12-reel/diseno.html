@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../fonts/anton.woff2)}
+@font-face{font-family:Inter;src:url(../../fonts/inter.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#061a36}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter;color:#fff;
+ background:radial-gradient(120% 60% at 50% 0%,#1a5296 0%,#0c2c57 40%,#061a36 78%)}
+.rays{position:absolute;inset:-200px;background:repeating-linear-gradient(100deg,transparent 0 80px,rgba(150,210,255,.07) 80px 130px,transparent 130px 230px);mask:linear-gradient(#000,transparent 60%)}
+.bub{position:absolute;border-radius:50%;border:2px solid rgba(190,230,255,.4);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.4),transparent 45%)}
+.fish{position:absolute;width:150px;opacity:.35}
+.sc{position:absolute;inset:0;opacity:0}
+.card{position:absolute;left:50%;top:310px;width:690px;height:862px;margin-left:-345px;border-radius:56px;overflow:hidden;border:3px solid #000;box-shadow:0 50px 90px -30px rgba(0,0,0,.85)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.big{font-family:Anton;text-transform:uppercase;line-height:.9;text-align:center}
+.lab{position:absolute;left:60px;right:60px;top:1225px;text-align:center}
+.lab .t{font:118px/.92 Anton;text-transform:uppercase;color:#ff5a5f;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+.lab .t span{color:#ffc7c6}
+.price{display:inline-block;margin-top:26px;background:#e0303a;color:#fff;border-radius:999px;font:800 54px/1 Inter;padding:22px 44px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.top{position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center;align-items:center;gap:18px;font:44px/1 Anton;letter-spacing:.05em;color:#ff5a5f}
+.top img{width:86px;height:86px;border-radius:50%}
+.flash{position:absolute;inset:0;background:#ff5a5f;opacity:0}
+</style></head><body><div id="v"><div class="rays" id="rays"></div><div id="bubs"></div><div id="fishes"></div>
+<div class="top" id="brand"><img src="../../img/logo-round.webp" alt="">MR. CAMARÓN</div>
+<!-- gancho -->
+<div class="sc" id="hook"><div style="position:absolute;left:0;right:0;top:560px">
+ <div class="big w" style="font-size:250px;color:#ff5a5f">¿Antojo</div>
+ <div class="big w" style="font-size:250px;color:#ffc7c6">de mar?</div>
+ <div class="big w" style="font-size:84px;color:#fff;margin-top:40px;letter-spacing:.06em">Mira esto ↓</div></div></div>
+<div id="dishes"></div>
+<!-- cierre -->
+<div class="sc" id="end">
+ <div class="card" style="top:300px;width:820px;margin-left:-410px;height:700px"><img src="../../img/g/02.webp" style="object-position:50% 45%"></div>
+ <div style="position:absolute;left:0;right:0;top:1070px;text-align:center">
+  <div class="big e" style="font-size:150px;color:#ff5a5f">El mar llegó</div>
+  <div class="big e" style="font-size:80px;color:#ffc7c6;margin-top:14px">(a Bogotá)</div>
+  <div class="e" style="font:700 46px/1.3 Inter;margin-top:40px">Cra 82 # 23 B - 07 · Modelia</div>
+  <div class="e" style="font:400 40px/1.3 Inter;color:#d9e4f2;margin-top:8px">Todos los días · 10 a. m. a 9 p. m.</div>
+  <div class="e"><span class="price" style="font-size:44px">WhatsApp 311 262 3883</span></div>
+ </div></div>
+<div class="flash" id="flash"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const D=[["Mesa para compartir","g/16","Del Caribe","y el Pacífico","A tu mesa en Bogotá","50% 30%"],
+ ["Cazuela","f-cazuela","Cazuela","de mariscos","Desde $46.700","50% 60%"],
+ ["Ceviche","f-ceviche","Ceviche","Pacífico","$35.300","70% 40%"],
+ ["Langostinos","f-langostinos","Langostinos","apanados","$34.200","50% 60%"],
+ ["Cócteles","f-coctel","Cócteles","de la casa","Desde $18.700","50% 40%"]];
+$("dishes").innerHTML=D.map((d,i)=>`<div class="sc dish" id="d${i}"><div class="card"><img src="../../img/${d[1]}.webp" style="object-position:${d[5]}"></div><div class="lab"><div class="t">${d[2]} <span>${d[3]}</span></div>${d[4]?`<span class="price">${d[4]}</span>`:""}</div></div>`).join("");
+// burbujas y peces deterministas
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const B=[...Array(26)].map(()=>({x:rnd()*1080,s:14+rnd()*46,sp:120+rnd()*220,o:rnd()*1920,w:rnd()*6}));
+$("bubs").innerHTML=B.map((b,i)=>`<div class="bub" id="b${i}" style="width:${b.s}px;height:${b.s}px"></div>`).join("");
+const F=[{y:470,sp:160,c:"#ffc7c6",o:0,r:0},{y:1500,sp:120,c:"#5ec8f2",o:600,r:1},{y:980,sp:200,c:"#ffc233",o:300,r:0},{y:1750,sp:140,c:"#ff5a5f",o:900,r:1}];
+$("fishes").innerHTML=F.map((f,i)=>`<svg class="fish" id="f${i}" viewBox="0 0 120 60" style="color:${f.c}"><path fill="currentColor" d="M10 30c18-22 52-26 78-8l22-16-6 24 6 24-22-16C62 56 28 52 10 30z"/><circle cx="30" cy="26" r="4" fill="#061a36"/></svg>`).join("");
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),eo=t=>1-Math.pow(1-t,3),
+ back=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},ei=t=>t*t*t;
+const HOOK=[0,1.9],DUR=2.45,D0=1.9,END0=D0+D.length*DUR,TOTAL=END0+3.6;
+window.TOTAL=TOTAL;
+function scene(el,t,dur,i){ // t local
+ const card=el.querySelector(".card"),lab=el.querySelector(".lab"),img=card.querySelector("img");
+ const a=cl(t/.42),x=cl((t-(dur-.28))/.28);
+ el.style.opacity=t<0||t>dur?0:1;
+ const dir=i%2?1:-1;
+ card.style.transform=`translate(${(1-back(a))*dir*-700 - ei(x)*dir*1200}px,${(1-eo(a))*80}px) rotate(${(1-eo(a))*dir*-8+dir*1.5+ei(x)*dir*10}deg) scale(${.9+.1*eo(a)})`;
+ img.style.transform=`scale(${1.0+.09*cl(t/dur)})`;
+ const b=cl((t-.22)/.35);lab.style.opacity=b*(1-x);lab.style.transform=`translateY(${(1-back(b))*90}px) scale(${.92+.08*eo(b)})`;
+ const pr=lab.querySelector(".price");if(pr){const p=cl((t-.5)/.3);pr.style.transform=`scale(${back(p)})`;pr.style.opacity=p}
+}
+window.render=t=>{
+ B.forEach((b,i)=>{const y=((b.o-t*b.sp)%1980+1980)%1980-60;const e=$("b"+i);e.style.transform=`translate(${b.x+Math.sin(t*1.5+b.w)*18}px,${y}px)`});
+ F.forEach((f,i)=>{const x=f.r?1180-((t*f.sp+f.o)%1500):-180+((t*f.sp+f.o)%1500);$("f"+i).style.transform=`translate(${x}px,${f.y+Math.sin(t*2+i)*14}px) scaleX(${f.r?-1:1})`});
+ $("rays").style.transform=`translateX(${Math.sin(t*.6)*40}px)`;
+ // gancho
+ const h=$("hook");h.style.opacity=t<HOOK[1]?1:0;
+ h.querySelectorAll(".w").forEach((w,i)=>{const a=cl((t-[0.05,.38,.85][i])/.3);w.style.opacity=a;w.style.transform=`scale(${1.6-.6*back(a)})`});
+ $("brand").style.opacity=t<HOOK[1]?cl((t-1)/.3):1;
+ // flash en cortes
+ let fl=0;[HOOK[1],END0].forEach(c=>{fl=Math.max(fl,1-Math.abs(t-c)/.12)});$("flash").style.opacity=cl(fl)*.85;
+ D.forEach((d,i)=>scene($("d"+i),t-(D0+i*DUR),DUR,i));
+ const e=$("end"),te=t-END0;e.style.opacity=te>=0?1:0;
+ if(te>=0){const c=e.querySelector(".card"),a=cl(te/.5);c.style.transform=`translateY(${(1-back(a))*300}px) scale(${.85+.15*eo(a)}) rotate(${(1-eo(a))*6-1}deg)`;c.querySelector("img").style.transform=`scale(${1+.06*cl(te/3.6)})`;
+  e.querySelectorAll(".e").forEach((x,i)=>{const b=cl((te-.35-i*.18)/.35);x.style.opacity=b;x.style.transform=`translateY(${(1-eo(b))*60}px)`})}
+};
+render(0);
+</script></body></html>
