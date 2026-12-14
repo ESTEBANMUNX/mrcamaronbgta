@@ -1,7 +1,10 @@
 REEL INSTAGRAM · "¿Antojo de mar?" (18 s, vertical 1080 × 1920)
-Archivo: reel.mp4 · Portada: portada.jpg (en "Editar portada" → "Agregar desde la galería")
+Archivos: reel-con-voz.mp4 (voz de mujer) · reel-con-voz-hombre.mp4 (voz de hombre) · reel.mp4 (sin voz) · Portada: portada.jpg (en "Editar portada" → "Agregar desde la galería")
 
---- MÚSICA ---
+--- VOZ Y MÚSICA ---
+La voz dice "¿Antojo de mar?" al inicio (voces libres de uso comercial: es_MX-claude y es_MX-ald, de Piper).
+Al agregar la canción en Instagram, toca "Controles" y deja el "Audio original" alto (unos 80) y la música más baja
+(unos 40) para que la voz se escuche.
 El video va sin música para que la elijas en Instagram (así es legal y tiene más alcance).
 Busca en "Audio" algo alegre y tropical: salsa choke, champeta o afrobeat suave.
 Que el primer golpe de la canción coincida con "¿Antojo de mar?" (segundo 0).
